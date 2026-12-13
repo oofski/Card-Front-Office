@@ -5,22 +5,22 @@ import { SITE } from '../../config/site';
 <Solution
   seo={{ title: 'For card shops', description: `${SITE.name} runs the back office of a card shop: inventory at real cost, consignment tracking, wholesale and online orders, staff schedules and one P&L. Keeps working alongside your register.` }}
   kicker="For card shops"
-  h1="The back office behind your counter."
-  lead={`Your register handles the sale. ${SITE.name} handles everything around it: what you bought and what it cost, what's on consignment and what you owe, the orders that aren't walk-ins, and who's working Saturday.`}
+  h1="Operations infrastructure for card shops."
+  lead={`Your point of sale handles the transaction. ${SITE.name} runs everything around it: purchasing and cost, consignment, wholesale and online orders, staffing and financial reporting.`}
   primary={{ label: 'Book a demo', href: '/demo/?type=shop' }}
   secondary={{ label: 'See pricing', href: '/pricing/' }}
   heroMock="inventory"
   pains={[
-    { icon: 'store', t: 'Three places for one shelf', d: 'Stock in the register, costs in a spreadsheet, consignment in a notebook.' },
-    { icon: 'tag', t: 'Consignment by memory', d: 'Whose cards are these, what sold, and what do you owe them?' },
-    { icon: 'clock', t: 'Weekend shifts by text', d: 'The schedule lives in a group chat and hours on paper.' },
+    { icon: 'store', t: 'Disconnected systems', d: 'Point of sale, cost spreadsheets and consignment records that never reconcile.' },
+    { icon: 'tag', t: 'Consignment exposure', d: 'No reliable record of consigned stock, sales against it or balances owed.' },
+    { icon: 'clock', t: 'Manual staffing', d: 'Schedules in group chats and hours tracked on paper.' },
   ]}
   blocks={[
-    { kind: 'inventory', k: 'Inventory', h: 'Know what the shelf cost you.', p: 'Every case, box and part-case carries its real cost, so margin on a box sold at the counter or online is never a guess.', pts: ['Cost per box, first in first out', 'Barcode scan in and out', 'Stock by location: floor, back room, show case'] },
-    { kind: 'money', k: 'Consignment & payments', h: 'Know what you owe, and who owes you.', p: 'Track consigned stock and what is owed to each consignor. Record wire, ACH and check payments with no fees, and sync it all to QuickBooks.', pts: ['Consignment tracking', 'Terms and overdue reminders', 'QuickBooks invoices and payments'] },
-    { kind: 'team', k: 'Staff', h: 'Every shift on the schedule.', p: 'A schedule with phone alerts, a time clock and payroll sign-off, with money screens kept for the owner.', pts: ['Schedule and nightly alerts', 'Time clock and Gusto export', 'Roles and permissions'] },
+    { kind: 'inventory', k: 'Inventory', h: 'Inventory valued at true cost.', p: 'Every case, box and part-case carries its real cost, so margin on a box sold at the counter or online is never a guess.', pts: ['Cost per box, first in first out', 'Barcode scan in and out', 'Stock by location: floor, back room, show case'] },
+    { kind: 'money', k: 'Consignment & payments', h: 'Consignment and receivables, reconciled.', p: 'Track consigned stock and what is owed to each consignor. Record wire, ACH and check payments with no fees, and sync it all to QuickBooks.', pts: ['Consignment tracking', 'Terms and overdue reminders', 'QuickBooks invoices and payments'] },
+    { kind: 'team', k: 'Staff', h: 'Staffing and labor management.', p: 'A schedule with phone alerts, a time clock and payroll sign-off, with money screens kept for the owner.', pts: ['Schedule and nightly alerts', 'Time clock and Gusto export', 'Roles and permissions'] },
   ]}
-  extra={{ id: 'shows', h: 'Doing shows too?', p: 'Move stock to a show as its own location, then see what sold, what came home and what is owed when you get back.', pts: ['Show stock as its own location', 'Show costs on the P&L', 'What came home, counted', 'Payments owed after the show'] }}
+  extra={{ id: 'shows', h: 'Card show operations', p: 'Move stock to a show as its own location, then see what sold, what came home and what is owed when you get back.', pts: ['Show stock as its own location', 'Show costs on the P&L', 'What came home, counted', 'Payments owed after the show'] }}
   plan={{ name: 'Solo or Team', why: 'Solo covers a shop run by one or two people. Team adds roles, schedules, the time clock and several people selling at once.', href: '/pricing/' }}
-  cta={{ title: 'One inventory. One P&L. Every shift.', body: `${SITE.name} doesn't replace your register. Book a demo and we'll show you how it fits around it.` }}
+  cta={{ title: 'One inventory. One P&L. Full visibility.', body: `${SITE.name} works alongside your point of sale. Book a demo to see how it fits your shop.` }}
 />

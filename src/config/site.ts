@@ -16,8 +16,8 @@ export const SITE = {
   // HubSpot or own-API endpoint before launch.
   formEndpoint: '',
   description:
-    `${name} is the revenue and operations system for card shops, resellers and distributors: buying, inventory, breaks, orders, shipping and profit in one place, for one flat monthly price.`,
-  tagline: 'Know what every box made you.',
+    `${name} is revenue and operations infrastructure for card shops, resellers and distributors: purchasing, inventory, sales, live breaks, fulfillment and finance in one system of record, at a flat monthly price.`,
+  tagline: 'Revenue and operations infrastructure for the card business.',
 };
 
 export const NAV = [
@@ -213,56 +213,56 @@ export const MODULES = [
   {
     id: 'inventory',
     name: 'Inventory',
-    headline: 'Every box knows its cost.',
+    headline: 'Inventory with a true cost basis.',
     body: 'Receive a case and its cost flows into every box, part-case and break it becomes. First-in, first-out cost per box, by location, with barcode scans in and out.',
     points: ['Cases, boxes and part-cases', 'Cost per box, first in first out', 'Barcode scan in and out, counts', 'Case labels, serials and Find a box', 'Stock movement log by location'],
   },
   {
     id: 'buying',
     name: 'Buying',
-    headline: 'Purchase orders that close themselves.',
+    headline: 'Purchasing and supplier management.',
     body: 'Raise a PO, email it as a PDF, receive it against the order and pay the supplier, with partial deliveries and allotments tracked line by line.',
     points: ['PO board from draft to received', 'Fill a PO from a supplier’s message', 'On its way and in transit views', 'Supplier payments and supplier book', 'Supplier-shop weekly tabs (Enterprise)'],
   },
   {
     id: 'selling',
     name: 'Selling',
-    headline: 'Orders from written to shipped.',
+    headline: 'Order management, from quote to shipment.',
     body: 'One sales order board for wholesale, shop and online orders. Invoices and order PDFs go out from your own email, and drop-ships run end to end.',
     points: ['Sales order board, written to shipped', 'Order and invoice PDFs', 'Customer and ship-to book', 'Drop-ship end to end', 'Stock holds, so two reps never sell the same case'],
   },
   {
     id: 'breaks',
     name: 'Breaks & streams',
-    headline: 'Every break shows its profit.',
+    headline: 'Live-commerce profitability, by break.',
     body: 'Set a break up from the real cost of the boxes in it, upload the Whatnot ledger after the show, and see profit per break with fees, giveaways and shipping counted.',
     points: ['Break setup at real cost', 'Whatnot ledger upload (beta)', 'Giveaways and show costs', 'Break planner', 'Crew and host on every show'],
   },
   {
     id: 'shipping',
     name: 'Shipping',
-    headline: 'Packing done before the stream ends.',
+    headline: 'Fulfillment with built-in accuracy checks.',
     body: 'Upload the packing slips and get pick lists per break, packages per buyer and a packing bench that checks the count against a photo before a parcel is sealed.',
     points: ['Packing-slip upload and order checks', 'Pick lists per break', 'Packing bench with photo count check', 'Tracking and returns', 'Pick-to-pack handoffs between people'],
   },
   {
     id: 'money',
     name: 'Money & P&L',
-    headline: 'Every dollar lands in the right place.',
+    headline: 'Receivables, payments and accounting sync.',
     body: 'Record wire, ACH, check and cash payments with no fees, chase what is overdue, sync to QuickBooks and close the month with a P&L by channel.',
     points: ['Wire, ACH, check and cash, fee-free', 'Terms, overdue list and reminders', 'QuickBooks invoices, payments, credit memos', 'Consignment tracking', 'P&L by channel and month close'],
   },
   {
     id: 'team',
     name: 'Team',
-    headline: 'Every person on the same page.',
+    headline: 'Roles, accountability and labor.',
     body: 'Roles keep money screens away from staff. Schedules, a time clock and payroll sign-off keep the floor running, and per-rep reports show who sold what.',
     points: ['Roles and permissions', 'Schedule with nightly phone alerts', 'Time clock and payroll sign-off', 'Sales and margin by rep', 'Who-did-what history'],
   },
   {
     id: 'admin',
     name: 'Admin',
-    headline: 'Your data, walled off and backed up.',
+    headline: 'Security, backups and data ownership.',
     body: 'Each business gets its own workspace on web and phone, nightly backups and a full spreadsheet export whenever you want it.',
     points: ['Own workspace on web and phone', 'Nightly backups, kept 30 days', 'Full data export at any time', 'Built-in manual and change log', 'Phone sign-in approval'],
   },

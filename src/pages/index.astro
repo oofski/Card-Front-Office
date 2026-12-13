@@ -7,33 +7,33 @@ import Integrations from '../components/Integrations.astro';
 import { SITE, PLANS } from '../config/site';
 
 const problems = [
-  { icon: 'sheet', t: 'The cost spreadsheet', d: 'Case costs typed in once, out of date by Friday.' },
-  { icon: 'file', t: 'The Whatnot export', d: 'Sales and fees, with no idea what the boxes cost.' },
-  { icon: 'book', t: 'QuickBooks', d: 'The books, filled in by hand at the end of the month.' },
-  { icon: 'list', t: 'The break tracker', d: 'Spots and buyers in a sheet nobody else can find.' },
-  { icon: 'truck', t: 'The shipping app', d: 'Labels and tracking, cut off from the order.' },
-  { icon: 'chat', t: 'The team group chat', d: 'Who packed what, and which case is spoken for.' },
+  { icon: 'sheet', t: 'Cost spreadsheets', d: 'Landed cost maintained by hand and out of date within days.' },
+  { icon: 'file', t: 'Marketplace exports', d: 'Revenue and fees, disconnected from what the product cost.' },
+  { icon: 'book', t: 'Accounting software', d: 'Invoices and payments re-keyed at month end.' },
+  { icon: 'list', t: 'Break trackers', d: 'Spots, buyers and giveaways in files only one person maintains.' },
+  { icon: 'truck', t: 'Shipping tools', d: 'Labels and tracking with no link back to the order.' },
+  { icon: 'chat', t: 'Team messaging', d: 'Allocations, handoffs and approvals lost in group chats.' },
 ];
 const steps = [
-  { icon: 'cart', t: 'Buy', d: 'POs, allotments and supplier payments.' },
-  { icon: 'box', t: 'Stock', d: 'Cases and boxes at real cost.' },
-  { icon: 'live', t: 'Sell and break', d: 'Wholesale, shop, eBay and live shows.' },
-  { icon: 'ship', t: 'Ship', d: 'Pick, pack, count check, tracking.' },
-  { icon: 'dollar', t: 'Get paid', d: 'Wire, ACH, terms and reminders.' },
-  { icon: 'chart', t: 'Profit', d: 'Per box, per break, per channel.' },
+  { icon: 'cart', t: 'Purchase', d: 'POs, allocations and supplier payments.' },
+  { icon: 'box', t: 'Inventory', d: 'Every case and box at landed cost.' },
+  { icon: 'live', t: 'Sell', d: 'Wholesale, retail, marketplaces and live breaks.' },
+  { icon: 'ship', t: 'Fulfill', d: 'Pick, pack, verify and track.' },
+  { icon: 'dollar', t: 'Collect', d: 'Terms, payments and accounting sync.' },
+  { icon: 'chart', t: 'Report', d: 'Margin by product, break and channel.' },
 ];
 const audiences = [
-  { href: '/solutions/card-shops/', t: 'Card shops', pain: 'Stock, consignment and the counter live in three places.', promise: 'One inventory, one P&L, and every shift on the schedule.', cta: 'See it for shops' },
-  { href: '/solutions/resellers/', t: 'Resellers & breakers', pain: 'You go live five nights a week and still don’t know which breaks made money.', promise: 'Cost per spot, profit per break, and packing done before the stream ends.', cta: 'See it for breakers', tag: 'From $29' },
-  { href: '/solutions/distributors/', t: 'Distributors & wholesalers', pain: 'Allotments, POs, terms and drop-ships run on email and memory.', promise: 'Purchase to invoice to QuickBooks, with every box costed.', cta: 'See it for distributors' },
-  { href: '/solutions/card-shops/#shows', t: 'Show dealers', pain: 'Cash, cards and inventory leave with you and come back different.', promise: 'Know what sold, what’s owed and what came home.', cta: 'See it for show dealers' },
+  { href: '/solutions/card-shops/', t: 'Card shops', pain: 'Inventory, consignment and staffing run in separate systems.', promise: 'One inventory, one P&L and full visibility into staff and stock.', cta: 'Card shops' },
+  { href: '/solutions/resellers/', t: 'Resellers & breakers', pain: 'High-volume live selling with no reliable view of margin per show.', promise: 'Profit by break, accurate fulfillment and a streaming P&L every night.', cta: 'Resellers & breakers', tag: 'From $29/mo' },
+  { href: '/solutions/distributors/', t: 'Distributors & wholesalers', pain: 'Allocations, POs, terms and drop-ships managed over email.', promise: 'Purchase-to-cash on one platform, synced to QuickBooks.', cta: 'Distributors' },
+  { href: '/solutions/card-shops/#shows', t: 'Show dealers', pain: 'Inventory and cash leave for every show and return unreconciled.', promise: 'Show inventory tracked by location, with costs on the P&L.', cta: 'Show dealers' },
 ];
 const features = [
-  { kind: 'inventory', k: 'Inventory', h: 'Every box knows its cost.', p: 'Receive a case once. Its cost flows into every box, part-case, break and sale, first in, first out, by location.', pts: ['Cost per box, automatically', 'Barcode scan in and out', 'Holds, so a case is never sold twice'] },
-  { kind: 'breaks', k: 'Breaks & streams', h: 'Every break shows its profit.', p: 'Build a break from the boxes in stock, upload the Whatnot ledger after the show, and see profit per break with fees and giveaways counted.', pts: ['Break setup at real cost', 'Whatnot ledger upload (beta)', 'Streaming P&L by night and month'] },
-  { kind: 'shipping', k: 'Shipping', h: 'Every order ships right.', p: 'Packing slips become pick lists and packages per buyer. A photo count check catches the missing card before the parcel is sealed.', pts: ['Pick lists per break', 'Packing bench with count check', 'Tracking and returns'] },
-  { kind: 'money', k: 'Money', h: 'Every dollar lands in the right place.', p: 'Record wire, ACH and check payments with no fees, chase what’s overdue, and let invoices and payments sync to QuickBooks.', pts: ['No fees on wire, ACH or check', 'Terms, reminders and part payments', 'QuickBooks sync'] },
-  { kind: 'team', k: 'Team', h: 'Every person on the same page.', p: 'Roles keep the money screens with the owner. Schedules, a time clock and payroll sign-off keep the floor running.', pts: ['Roles and permissions', 'Schedule with phone alerts', 'Time clock and payroll sign-off'] },
+  { kind: 'inventory', k: 'Inventory', h: 'Inventory with a true cost basis.', p: 'Landed cost is captured at receiving and carried through every box, break and sale, first in, first out, by location.', pts: ['Automatic cost per unit', 'Barcode receiving and counts', 'Stock holds to prevent overselling'] },
+  { kind: 'breaks', k: 'Live commerce', h: 'Profitability by break and by show.', p: 'Breaks are built from inventory at cost. Marketplace ledgers reconcile after each show, with fees, giveaways and shipping accounted for.', pts: ['Break costing from live inventory', 'Whatnot ledger reconciliation (beta)', 'Streaming P&L by night and month'] },
+  { kind: 'shipping', k: 'Fulfillment', h: 'Fulfillment with built-in accuracy checks.', p: 'Packing slips convert to pick lists and packages per buyer. Photo count verification flags discrepancies before a parcel ships.', pts: ['Pick lists by break', 'Photo count verification', 'Tracking and returns'] },
+  { kind: 'money', k: 'Finance', h: 'Receivables and cash, under control.', p: 'Record wire, ACH and check payments at no cost, manage terms and collections, and sync invoices and payments to QuickBooks.', pts: ['No fees on wire, ACH or check', 'Terms, aging and automated reminders', 'QuickBooks sync'] },
+  { kind: 'team', k: 'People', h: 'Roles, accountability and labor.', p: 'Role-based permissions restrict financial data. Scheduling, time tracking and payroll approval run in the same system as the work.', pts: ['Role-based permissions', 'Scheduling with alerts', 'Time clock and payroll approval'] },
 ];
 const jsonLd = [{
   '@context': 'https://schema.org',
@@ -47,18 +47,18 @@ const jsonLd = [{
 ---
 <Base jsonLd={jsonLd}>
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="kicker">Revenue and operations for the card business</span>
-        <h1>Know what every box made you.</h1>
-        <p class="lead">{SITE.name} is the back office for card shops, resellers and distributors. Buying, inventory, breaks, orders, shipping and profit in one system, for one flat monthly price.</p>
+    <div class="wrap">
+      <div class="hero-center">
+        <span class="kicker">For card shops, resellers and distributors</span>
+        <h1>Revenue and operations infrastructure for the card business.</h1>
+        <p class="lead">{SITE.name} unifies purchasing, inventory, sales, live breaks, fulfillment and finance in one system of record, so you can scale on margins you can trust.</p>
         <div class="actions">
           <a class="btn primary" href="/demo/">Book a demo <span class="arr">&rarr;</span></a>
-          <a class="btn ghost" href="/demo/?plan=break-desk">Start with Break Desk, $29/mo</a>
+          <a class="btn ghost" href="/product/">Explore the platform</a>
         </div>
-        <div class="hero-note"><span>No commission</span><span>No per-card fees</span><span>Wire and ACH recorded free</span></div>
+        <div class="hero-note"><span>Flat monthly pricing</span><span>No commission or per-card fees</span><span>QuickBooks sync</span></div>
       </div>
-      <div class="hero-visual">
+      <div class="hero-visual hero-wide">
         <div class="chip-float top" aria-hidden="true">
           <div class="row"><span><small class="muted">Packing bench</small><b>71 of 86</b></span><span class="pill">On track</span></div>
           <span class="track"><i></i></span>
@@ -74,7 +74,7 @@ const jsonLd = [{
 
   <section class="proof" aria-label="Background">
     <div class="wrap">
-      <p>Built and run every day inside a working card distributor.</p>
+      <p>Built and proven inside an operating card distributor.</p>
       <div class="logo-slots" aria-label="Customer logos coming soon">
         <span class="logo-slot">Founding customer</span>
         <span class="logo-slot">Founding customer</span>
@@ -87,22 +87,22 @@ const jsonLd = [{
   <section class="section">
     <div class="wrap">
       <span class="kicker">The problem</span>
-      <h2>A spreadsheet and six apps.</h2>
-      <p class="lead">Most card businesses run on a stack of tools that were never meant to talk to each other.</p>
+      <h2>Fragmented systems. Unreliable margins.</h2>
+      <p class="lead">Most card businesses run revenue and operations across tools that were never designed to work together.</p>
       <div class="tiles">
         {problems.map((x) => (
           <div class="tile reveal"><span class="ico"><Icon name={x.icon} /></span><div><h3>{x.t}</h3><p>{x.d}</p></div></div>
         ))}
       </div>
-      <p class="problem-foot reveal">None of them know what the case cost you, <mark>so none of them know your profit.</mark></p>
+      <p class="problem-foot reveal">Without a shared cost basis, <mark>no system can report true profit.</mark></p>
     </div>
   </section>
 
   <section class="section flow">
     <div class="wrap">
-      <span class="kicker" style="color:var(--gold)">One system</span>
-      <h2>From case to customer, in one place.</h2>
-      <p class="lead">Every step hands its numbers to the next, so the profit at the end is real.</p>
+      <span class="kicker" style="color:var(--gold)">The platform</span>
+      <h2>One system of record, from purchase order to profit.</h2>
+      <p class="lead">Every transaction carries its cost forward, so revenue, inventory and margin reconcile automatically.</p>
       <ol class="flow-steps" style="list-style:none;padding:0">
         {steps.map((s) => (
           <li class="flow-step reveal"><span class="ico"><Icon name={s.icon} /></span><b>{s.t}</b><p>{s.d}</p></li>
@@ -113,8 +113,8 @@ const jsonLd = [{
 
   <section class="section">
     <div class="wrap">
-      <span class="kicker">Who it's for</span>
-      <h2>Built for every part of the hobby.</h2>
+      <span class="kicker">Solutions</span>
+      <h2>Built for every operator in the hobby.</h2>
       <div class="aud">
         {audiences.map((a) => (
           <a class="aud-card reveal" href={a.href}>
@@ -148,9 +148,9 @@ const jsonLd = [{
 
   <section class="section" style="background:var(--white);border-block:1px solid var(--line)">
     <div class="wrap">
-      <span class="kicker">Reporting</span>
-      <h2>See the whole business.</h2>
-      <p class="lead">The numbers owners ask for on a Sunday night, already added up.</p>
+      <span class="kicker">Reporting and intelligence</span>
+      <h2>Real-time visibility across the business.</h2>
+      <p class="lead">Margin, sales performance and receivables, reported from the same data your team works in.</p>
       <div class="panels">
         <div class="panel reveal" style="background:var(--paper)">
           <h3>Profit by channel</h3><p class="small muted">This month</p>
@@ -180,9 +180,9 @@ const jsonLd = [{
 
   <section class="section">
     <div class="wrap">
-      <span class="kicker">Connects to</span>
-      <h2>Works with the tools you already use.</h2>
-      <p class="lead">Keep QuickBooks for the books. {SITE.name} sends it clean invoices and payments instead of a month of typing.</p>
+      <span class="kicker">Integrations</span>
+      <h2>Connected to the systems you already run.</h2>
+      <p class="lead">QuickBooks stays your general ledger. {SITE.name} keeps it current with invoices, payments and credit memos, without manual entry.</p>
       <Integrations />
     </div>
   </section>
@@ -193,8 +193,8 @@ const jsonLd = [{
         <div class="two" style="align-items:center">
           <div>
             <span class="kicker">Pricing</span>
-            <h2>One flat price. No cut of your sales.</h2>
-            <p class="lead">Priced by the size of your team, not by cards, scans or sales. Unlimited inventory, orders and shows on every plan.</p>
+            <h2>Flat, predictable pricing.</h2>
+            <p class="lead">Plans scale with your team, not your sales volume. No commission, no per-card fees, and unlimited inventory and orders on every plan.</p>
             <div class="actions"><a class="btn primary" href="/pricing/">Compare plans <span class="arr">&rarr;</span></a></div>
           </div>
           <div>
