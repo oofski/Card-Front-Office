@@ -1,0 +1,143 @@
+---
+// Animated diagram: a purchase order and a sales order fill themselves in from
+// one unified data layer (inventory, landed cost, customers, suppliers, prices).
+// Transform/opacity only; loops while on screen; static under reduced motion.
+const sources = [
+  ['Inventory', '1,284 boxes on hand'],
+  ['Landed cost', 'FIFO, by location'],
+  ['Suppliers', 'Allocations & terms'],
+  ['Customers', 'Price lists & credit'],
+  ['Holds', 'Reserved stock'],
+];
+const po = [
+  ['Baseball hobby case', '6', '$1,710', 'Last cost'],
+  ['Football mega case', '4', '$960', 'Allocation'],
+  ['Basketball hobby case', '2', '$2,280', 'Last cost'],
+];
+const so = [
+  ['Baseball hobby box', '12', '$2,040', 'Cost $142.50'],
+  ['Football mega box', '20', '$1,100', '8 held for you'],
+  ['Soccer hobby box', '6', '$870', 'Margin 21%'],
+];
+---
+<section class="section dl-sec" aria-labelledby="dl-h">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker">Unified data layer</span>
+      <h2 id="dl-h">Sales and purchase orders, built from live data.</h2>
+      <p class="lead">Every order draws from one shared data layer. Stock, landed cost, supplier allocations, customer terms and holds fill in as you type, so an order is right the moment it is written.</p>
+    </div>
+
+    <div class="dl" id="dl" data-run="0" role="img" aria-label="Animation: a purchase order and a sales order fill in their lines from a central data layer holding inventory, cost, suppliers, customers and holds.">
+      <div class="doc doc-po" aria-hidden="true">
+        <div class="doc-hd"><b>Purchase order</b><span class="pill gray">PO-1043</span></div>
+        <div class="doc-meta"><span>Supplier</span><b class="fill" style="--d:.2s">Supplier A &middot; Net 30</b></div>
+        <div class="doc-lines">
+          {po.map(([n, q, t, src], i) => (
+            <div class="ln" style={`--d:${0.6 + i * 0.45}s`}><span>{n}</span><span class="q">{q}</span><span class="r">{t}</span><em>{src}</em></div>
+          ))}
+        </div>
+        <div class="doc-ft"><span>Total</span><b class="fill" style="--d:2.1s">$4,950</b></div>
+      </div>
+
+      <div class="hub" aria-hidden="true">
+        <span class="wire w-l"><i></i><i style="animation-delay:-.6s"></i></span>
+        <span class="wire w-r"><i></i><i style="animation-delay:-.9s"></i></span>
+        <div class="hub-card">
+          <div class="hub-hd"><span class="hub-dot"></span>One data layer</div>
+          {sources.map(([k, v], i) => <div class="src" style={`--k:${i}`}><b>{k}</b><span>{v}</span></div>)}
+        </div>
+      </div>
+
+      <div class="doc doc-so" aria-hidden="true">
+        <div class="doc-hd"><b>Sales order</b><span class="pill gray">SO-2210</span></div>
+        <div class="doc-meta"><span>Customer</span><b class="fill" style="--d:.35s">Shop 14 &middot; Net 15</b></div>
+        <div class="doc-lines">
+          {so.map(([n, q, t, src], i) => (
+            <div class="ln" style={`--d:${0.75 + i * 0.45}s`}><span>{n}</span><span class="q">{q}</span><span class="r">{t}</span><em>{src}</em></div>
+          ))}
+        </div>
+        <div class="doc-ft"><span>Total</span><b class="fill" style="--d:2.25s">$4,010</b></div>
+      </div>
+    </div>
+
+    <ul class="dl-points">
+      <li><b>No re-keying.</b> Products, costs and contacts come from the same records your team already keeps.</li>
+      <li><b>No overselling.</b> Stock on a sales order is held the moment it is added.</li>
+      <li><b>No surprises.</b> Margin is visible on every line before the order is sent.</li>
+    </ul>
+    <p class="sample center">Illustration with invented sample data.</p>
+  </div>
+</section>
+
+<script>
+  {
+    const dl = document.getElementById('dl');
+    if (dl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let timer = 0;
+      const play = () => {
+        dl.dataset.run = '0';
+        requestAnimationFrame(() => requestAnimationFrame(() => (dl.dataset.run = '1')));
+      };
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { play(); timer = window.setInterval(play, 7000); }
+        else { clearInterval(timer); }
+      }, { threshold: 0.35 }).observe(dl);
+    } else if (dl) dl.dataset.run = '1';
+  }
+</script>
+
+<style>
+  .dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 36px); align-items: center; margin-top: 48px; }
+  .doc { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 18px; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .doc-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .doc-hd b { font: 650 16px/1.2 var(--display); }
+  .doc-meta, .doc-ft { display: flex; justify-content: space-between; gap: 10px; padding: 9px 10px; border-radius: 10px; background: var(--paper); }
+  .doc-meta span, .doc-ft span { color: var(--ink-3); }
+  .doc-lines { display: grid; gap: 6px; margin: 10px 0; min-height: 150px; align-content: start; }
+  .ln { display: grid; grid-template-columns: minmax(0, 1fr) 28px 64px; column-gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+  .ln span:first-child { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ln .q { text-align: right; color: var(--ink-2); }
+  .ln .r { text-align: right; font-weight: 600; }
+  .ln em { grid-column: 1 / -1; font-style: normal; font-size: 11.5px; font-weight: 600; color: var(--green); margin-top: 2px; }
+  .ln em::before { content: '\2197\00a0'; }
+  .doc-ft b { font: 650 18px/1 var(--display); }
+
+  .hub { position: relative; }
+  .hub-card { position: relative; z-index: 1; background: var(--green-deep); color: #fff; border-radius: var(--radius-lg); padding: 16px; box-shadow: 0 30px 60px -24px rgb(4 37 26 / 50%); }
+  .hub-hd { display: flex; align-items: center; gap: 8px; font: 650 15px/1.2 var(--display); margin-bottom: 10px; }
+  .hub-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgb(22 199 122 / 25%); }
+  .src { display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 9px; background: rgb(255 255 255 / 7%); margin-top: 6px; font-size: 12.5px; }
+  .src span { color: rgb(255 255 255 / 65%); text-align: right; }
+  .wire { position: absolute; top: 50%; height: 2px; width: clamp(16px, 3vw, 36px); background: repeating-linear-gradient(90deg, var(--line-2) 0 4px, transparent 4px 8px); overflow: hidden; }
+  .w-l { right: 100%; } .w-r { left: 100%; }
+  .wire i { position: absolute; top: -2px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: flow-l 1.2s linear infinite; }
+  .w-r i { animation-name: flow-r; }
+  @keyframes flow-l { from { transform: translate3d(36px, 0, 0); } to { transform: translate3d(-8px, 0, 0); } }
+  @keyframes flow-r { from { transform: translate3d(-8px, 0, 0); } to { transform: translate3d(36px, 0, 0); } }
+
+  /* Fill-in sequence, restarted by toggling data-run */
+  .dl .ln, .dl .fill { opacity: 0; transform: translate3d(0, 6px, 0); }
+  .dl .src { opacity: .55; }
+  .dl[data-run='1'] .ln, .dl[data-run='1'] .fill { animation: dl-in .5s cubic-bezier(.2, .75, .2, 1) var(--d) both; }
+  .dl[data-run='1'] .ln { animation-name: dl-in, dl-glow; animation-duration: .5s, 1.1s; animation-delay: var(--d), var(--d); }
+  .dl[data-run='1'] .src { animation: src-on 1.4s ease calc(var(--k) * .12s) both; }
+  @keyframes dl-in { to { opacity: 1; transform: none; } }
+  @keyframes dl-glow { 0% { border-color: var(--gold); } 100% { border-color: var(--line); } }
+  @keyframes src-on { 0% { opacity: .5; } 35%, 100% { opacity: 1; } }
+
+  .dl-points { list-style: none; padding: 0; margin: 40px 0 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .dl-points li { padding: 18px 20px; border-radius: var(--radius); background: var(--paper); color: var(--ink-2); font-size: 15px; }
+  .dl-points b { display: block; color: var(--ink); font: 650 17px/1.3 var(--display); margin-bottom: 4px; }
+
+  @media (max-width: 900px) {
+    .dl { grid-template-columns: minmax(0, 1fr); }
+    .hub { order: -1; }
+    .wire { display: none; }
+    .dl-points { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dl .ln, .dl .fill { opacity: 1; transform: none; }
+    .wire i { animation: none; display: none; }
+  }
+</style>
