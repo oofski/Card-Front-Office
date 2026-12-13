@@ -37,12 +37,12 @@ const p = Astro.props;
     </div>
   </section>
 
-  <section class="section tight" style="background:var(--white);border-block:1px solid var(--line)">
+  <section class="section tight" style="background:var(--paper);border-block:1px solid var(--line)">
     <div class="wrap">
       <h2 style="font-size:clamp(26px,3vw,36px)">The challenge</h2>
       <div class="tiles" style="margin-top:24px">
         {p.pains.map((x) => (
-          <div class="tile reveal" style="background:var(--paper)"><span class="ico" style="background:var(--white)"><Icon name={x.icon} /></span><div><h3>{x.t}</h3><p>{x.d}</p></div></div>
+          <div class="tile reveal"><span class="ico"><Icon name={x.icon} /></span><div><h3>{x.t}</h3><p>{x.d}</p></div></div>
         ))}
       </div>
     </div>

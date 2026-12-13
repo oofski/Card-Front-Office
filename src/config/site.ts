@@ -17,7 +17,7 @@ export const SITE = {
   formEndpoint: '',
   description:
     `${name} is revenue and operations infrastructure for card shops, resellers and distributors: purchasing, inventory, sales, live breaks, fulfillment and finance in one system of record, at a flat monthly price.`,
-  tagline: 'Revenue and operations infrastructure for the card business.',
+  tagline: 'Unified revenue and operations infrastructure for your card business.',
 };
 
 export const NAV = [

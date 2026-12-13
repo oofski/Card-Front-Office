@@ -32,10 +32,11 @@ npm run build:preview  # build + copy to preview-dist/ with relative links (for 
 canonical URLs, the sitemap and social tags are right.
 
 ## Design
-Palette "Felt & Foil": paper `#f6f5f1`, ink `#111315`, card-table green `#0f5c45` (brand),
-deep green `#0a2a21`, gold-parallel accent `#d9a520`; a holographic refractor gradient is used only on
-card graphics. Type: Inter Tight (headings) and Inter (body). Tokens are at the top of
-`src/styles/global.css`.
+Palette "Emerald": white ground, ink `#0b0f0d`, vivid emerald `#008a52` (brand), bright emerald
+`#16c77a` (highlights), deep green `#04251a` (dark bands, footer). Red is only for negative numbers.
+Type: Inter Tight (headings) and Inter (body). Tokens are at the top of `src/styles/global.css`.
+Animations use transform and opacity only and switch off under `prefers-reduced-motion`.
+The home page "Six tools out. One system in." animation lives in `src/components/Merge.astro`.
 
 ## Content rules
 No invented customers, logos, testimonials or results. Placeholder slots are marked as placeholders.

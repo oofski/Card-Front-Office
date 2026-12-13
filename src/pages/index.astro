@@ -4,6 +4,7 @@ import Mock from '../components/Mock.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Integrations from '../components/Integrations.astro';
+import Merge from '../components/Merge.astro';
 import { SITE, PLANS } from '../config/site';
 
 const problems = [
@@ -45,12 +46,12 @@ const jsonLd = [{
   offers: PLANS.filter((p) => p.monthly).map((p) => ({ '@type': 'Offer', name: p.name, price: String(p.founding ?? p.monthly), priceCurrency: 'USD' })),
 }];
 ---
-<Base jsonLd={jsonLd}>
+<Base jsonLd={jsonLd} title="Unified revenue and operations infrastructure for card businesses">
   <section class="hero">
     <div class="wrap">
       <div class="hero-center">
         <span class="kicker">For card shops, resellers and distributors</span>
-        <h1>Revenue and operations infrastructure for the card business.</h1>
+        <h1>Unified revenue and operations infrastructure for your card business.</h1>
         <p class="lead">{SITE.name} unifies purchasing, inventory, sales, live breaks, fulfillment and finance in one system of record, so you can scale on margins you can trust.</p>
         <div class="actions">
           <a class="btn primary" href="/demo/">Book a demo <span class="arr">&rarr;</span></a>
@@ -97,6 +98,8 @@ const jsonLd = [{
       <p class="problem-foot reveal">Without a shared cost basis, <mark>no system can report true profit.</mark></p>
     </div>
   </section>
+
+  <Merge />
 
   <section class="section flow">
     <div class="wrap">
@@ -146,27 +149,27 @@ const jsonLd = [{
     </div>
   </section>
 
-  <section class="section" style="background:var(--white);border-block:1px solid var(--line)">
+  <section class="section" style="background:var(--paper);border-block:1px solid var(--line)">
     <div class="wrap">
       <span class="kicker">Reporting and intelligence</span>
       <h2>Real-time visibility across the business.</h2>
       <p class="lead">Margin, sales performance and receivables, reported from the same data your team works in.</p>
       <div class="panels">
-        <div class="panel reveal" style="background:var(--paper)">
+        <div class="panel reveal">
           <h3>Profit by channel</h3><p class="small muted">This month</p>
           <div class="big">$46,900</div>
           <div class="bar-row"><span>Whatnot</span><span class="track"><i style="width:82%"></i></span><b>$18.4k</b></div>
           <div class="bar-row"><span>Wholesale</span><span class="track"><i style="width:64%"></i></span><b>$14.1k</b></div>
           <div class="bar-row"><span>eBay</span><span class="track"><i style="width:31%"></i></span><b>$6.9k</b></div>
         </div>
-        <div class="panel reveal" style="background:var(--paper)">
+        <div class="panel reveal">
           <h3>Sales by rep</h3><p class="small muted">This week</p>
           <div class="big">$31,420</div>
           <div class="bar-row"><span>Rep 1</span><span class="track"><i style="width:74%"></i></span><b>$13.1k</b></div>
           <div class="bar-row"><span>Rep 2</span><span class="track"><i style="width:58%"></i></span><b>$10.2k</b></div>
           <div class="bar-row"><span>Rep 3</span><span class="track"><i style="width:46%"></i></span><b>$8.1k</b></div>
         </div>
-        <div class="panel reveal" style="background:var(--paper)">
+        <div class="panel reveal">
           <h3>Cash owed to you</h3><p class="small muted">Today</p>
           <div class="big">$24,860</div>
           <div class="bar-row"><span>Current</span><span class="track"><i style="width:84%"></i></span><b>$20.9k</b></div>
@@ -217,4 +220,38 @@ const jsonLd = [{
   </section>
 
   <CtaBand />
+
+  <script>
+    {
+      // Hero intro: count the KPI figures up, then keep the "live" show ticking.
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hero = document.querySelector<HTMLElement>('.hero-wide');
+      const kpis = hero ? [...hero.querySelectorAll<HTMLElement>('.kpi b')] : [];
+      const fmt = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+      const vals = kpis.map((el) => Number(el.textContent!.replace(/[^0-9.]/g, '')));
+      if (!reduce && kpis.length) {
+        const start = performance.now() + 700, dur = 1300;
+        kpis.forEach((el) => (el.textContent = fmt(0)));
+        const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+        const step = (now: number) => {
+          const t = Math.min(1, Math.max(0, (now - start) / dur));
+          kpis.forEach((el, i) => (el.textContent = fmt(vals[i] * ease(t))));
+          if (t < 1) requestAnimationFrame(step); else live();
+        };
+        requestAnimationFrame(step);
+      }
+      function live() {
+        let visible = true;
+        new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(hero!);
+        const [sales, , profit] = kpis;
+        setInterval(() => {
+          if (!visible || document.hidden) return;
+          const sale = 40 + Math.round(Math.random() * 160);
+          vals[0] += sale; vals[2] += Math.round(sale * 0.23);
+          sales.textContent = fmt(vals[0]); profit.textContent = fmt(vals[2]);
+          for (const el of [sales, profit]) { el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
+        }, 3200);
+      }
+    }
+  </script>
 </Base>

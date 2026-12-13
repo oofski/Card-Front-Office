@@ -1,11 +1,10 @@
 ---
 import { INTEGRATIONS } from '../config/site';
-const colors: Record<string, string> = { QuickBooks: '#2e7d32', Gmail: '#c2412d', Whatnot: '#b8860b', eBay: '#2b56c6' };
 ---
 <div class="integ">
   {INTEGRATIONS.map((i) => (
     <div class="integ-card reveal">
-      <div class="badge" style={`background:${colors[i.name] ?? 'var(--green)'}`} aria-hidden="true">{i.name[0]}</div>
+      <div class="badge" style="background:var(--green-deep)" aria-hidden="true">{i.name[0]}</div>
       <h3>{i.name}{i.beta && <span class="pill gold">Beta</span>}</h3>
       <p>{i.note}</p>
     </div>

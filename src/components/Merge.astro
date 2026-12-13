@@ -1,0 +1,233 @@
+---
+// "Before / after" animation: six disconnected tools (generic, no third-party
+// logos) get clicked between, then collapse into one Card Front Office window.
+// Everything moves with transform/opacity only, so it runs on the compositor.
+import { SITE } from '../config/site';
+import Logo from './Logo.astro';
+const tools = [
+  { id: 'sheet', name: 'Inventory_costs_FINAL_v3.xlsx', kind: 'Spreadsheet' },
+  { id: 'crm', name: 'Contacts & deals', kind: 'CRM' },
+  { id: 'acct', name: 'Invoices', kind: 'Accounting' },
+  { id: 'csv', name: 'orders_export (7).csv', kind: 'Marketplace export' },
+  { id: 'ship', name: 'Labels', kind: 'Shipping app' },
+  { id: 'chat', name: '#warehouse', kind: 'Group chat' },
+];
+const mods = ['Inventory', 'Purchasing', 'Sales orders', 'Breaks', 'Fulfillment', 'Finance', 'People', 'Reports'];
+---
+<section class="section merge-sec" aria-labelledby="merge-h">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker">Consolidation</span>
+      <h2 id="merge-h">Six tools out. One system in.</h2>
+      <p class="lead">Spreadsheets, CRM, accounting, marketplace exports, shipping and group chats, replaced by one connected platform with a single cost basis.</p>
+    </div>
+
+    <div class="merge" id="merge" data-phase="idle" role="img" aria-label={`Animation: six separate business tools are clicked between, then merge into one ${SITE.name} window.`}>
+      <span class="merge-tag before">Before: 6 tools, 40+ clicks a day</span>
+      <span class="merge-tag after">After: one system of record</span>
+
+      {tools.map((t, i) => (
+        <div class={`tool tool-${t.id}`} style={`--i:${i}`} aria-hidden="true">
+          <div class="tool-in">
+            <div class="tool-bar"><i></i><i></i><i></i><span>{t.name}</span></div>
+            <div class="tool-body">
+              {t.id === 'sheet' && (
+                <div class="grid">
+                  {Array.from({ length: 20 }).map((_, k) => <span class={k === 13 ? 'bad' : k < 4 ? 'hd' : ''}>{k === 13 ? '#REF!' : k < 4 ? ['Case', 'Cost', 'Boxes', '/box'][k] : ''}</span>)}
+                </div>
+              )}
+              {t.id === 'crm' && (
+                <div class="cols"><div><b>Lead</b><em></em><em></em></div><div><b>Quote</b><em></em></div><div><b>Won</b><em></em><em></em><em></em></div></div>
+              )}
+              {t.id === 'acct' && (
+                <ul class="lines"><li><span>INV-0091</span><s class="warn">Unpaid</s></li><li><span>INV-0090</span><s>Paid</s></li><li><span>INV-0088</span><s class="warn">Overdue</s></li></ul>
+              )}
+              {t.id === 'csv' && (
+                <pre set:text={'order_id,buyer,total,fee\n88213,b_041,62.00,5.27\n88214,b_118,18.00,1.53\n88215,b_007,240.0,20.4'} />
+              )}
+              {t.id === 'ship' && (
+                <ul class="lines"><li><span>1Z…44A</span><s>Printed</s></li><li><span>1Z…44B</span><s class="warn">Wrong box?</s></li><li><span>1Z…44C</span><s>Printed</s></li></ul>
+              )}
+              {t.id === 'chat' && (
+                <div class="bubbles"><p>who took case 118??</p><p class="me">not me</p><p>did order 2207 ship</p></div>
+              )}
+            </div>
+            <span class="tool-kind">{t.kind}</span>
+          </div>
+        </div>
+      ))}
+
+      <svg class="cursor" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 2l15 7.5-6.5 1.6L8.6 18z" fill="#0b0f0d" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span class="poof" aria-hidden="true"></span>
+
+      <div class="merge-app" aria-hidden="true">
+        <div class="frame">
+          <div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="crumb">{SITE.name}</span><span class="pill">All systems synced</span></div>
+          <div class="app-body">
+            <aside>
+              <div class="app-logo"><Logo size={22} /></div>
+              {mods.map((m, k) => <span style={`--k:${k}`} class={k === 0 ? 'on' : ''}>{m}</span>)}
+            </aside>
+            <div class="app-main">
+              <div class="kpis">
+                <div class="kpi"><small>Revenue, month</small><b>$148,200</b><em>+12.4%</em></div>
+                <div class="kpi"><small>Gross margin</small><b>24.6%</b><em>true cost basis</em></div>
+                <div class="kpi"><small>Owed to you</small><b>$24,860</b><em>QuickBooks synced</em></div>
+              </div>
+              <div class="app-bars">
+                {[62, 48, 74, 58, 81, 69, 90].map((h, k) => <i style={`--h:${h / 100};--k:${k}`}></i>)}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="center"><button class="btn ghost sm" type="button" id="merge-replay">Replay</button></div>
+    <p class="sample center">Illustration. Tool names are generic examples.</p>
+  </div>
+</section>
+
+<script>
+  {
+    const stage = document.getElementById('merge');
+    const replay = document.getElementById('merge-replay');
+    if (stage) {
+      const tools = [...stage.querySelectorAll<HTMLElement>('.tool')];
+      const cursor = stage.querySelector<SVGElement>('.cursor')!;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let timers: number[] = [];
+      let running = false;
+      const at = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms));
+      const clear = () => { timers.forEach(clearTimeout); timers = []; };
+
+      const measure = () => {
+        const cx = stage.clientWidth / 2, cy = stage.clientHeight / 2;
+        for (const t of tools) {
+          const x = t.offsetLeft + t.offsetWidth / 2, y = t.offsetTop + t.offsetHeight / 2;
+          t.style.setProperty('--tx', `${cx - x}px`);
+          t.style.setProperty('--ty', `${cy - y}px`);
+        }
+      };
+      const moveTo = (t: HTMLElement) => {
+        const x = t.offsetLeft + t.offsetWidth * 0.62, y = t.offsetTop + t.offsetHeight * 0.58;
+        cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      };
+
+      const run = () => {
+        clear();
+        measure();
+        stage.dataset.phase = 'chaos';
+        const order = [0, 3, 2, 5, 1, 4, 0];
+        order.forEach((n, k) => {
+          at(300 + k * 620, () => moveTo(tools[n]));
+          at(300 + k * 620 + 420, () => {
+            cursor.classList.remove('click'); void cursor.getBoundingClientRect(); cursor.classList.add('click');
+            tools[n].classList.remove('hit'); void tools[n].offsetWidth; tools[n].classList.add('hit');
+          });
+        });
+        const m = 300 + order.length * 620 + 200;
+        at(m, () => (stage.dataset.phase = 'merge'));
+        at(m + 750, () => (stage.dataset.phase = 'done'));
+        at(m + 750 + 6500, () => { if (running) run(); });
+      };
+
+      if (reduce) stage.dataset.phase = 'done';
+      else {
+        new IntersectionObserver(([e]) => {
+          if (e.isIntersecting && !running) { running = true; run(); }
+          else if (!e.isIntersecting && running) { running = false; clear(); stage.dataset.phase = 'idle'; }
+        }, { threshold: 0.35 }).observe(stage);
+        window.addEventListener('resize', () => { if (stage.dataset.phase !== 'done') measure(); }, { passive: true });
+      }
+      replay?.addEventListener('click', () => { if (reduce) return; running = true; stage.dataset.phase = 'idle'; requestAnimationFrame(() => requestAnimationFrame(run)); });
+    }
+  }
+</script>
+
+<style>
+  .merge-sec { background: var(--paper); border-block: 1px solid var(--line); }
+  .merge { position: relative; height: clamp(500px, 52vw, 600px); margin: 40px auto 20px; max-width: 1100px; contain: layout paint; }
+  .merge-tag { position: absolute; left: 50%; top: 0; transform: translateX(-50%); z-index: 6; transition: opacity .4s ease; white-space: nowrap; }
+  .merge-tag { padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .merge-tag.before { background: #fff; border: 1px solid var(--line); color: var(--ink-2); }
+  .merge-tag.after { background: var(--green); color: #fff; opacity: 0; }
+  .merge[data-phase='done'] .merge-tag.before { opacity: 0; }
+  .merge[data-phase='done'] .merge-tag.after { opacity: 1; }
+
+  .tool { position: absolute; width: clamp(150px, 24%, 250px); z-index: 2; transition: transform .7s cubic-bezier(.6, 0, .4, 1), opacity .5s ease; transition-delay: calc(var(--i) * 45ms); will-change: transform, opacity; }
+  .tool-sheet { left: 1%; top: 9%; }
+  .tool-crm { left: 37%; top: 11%; }
+  .tool-acct { left: 74%; top: 7%; }
+  .tool-csv { left: 4%; top: 56%; }
+  .tool-ship { left: 40%; top: 60%; }
+  .tool-chat { left: 73%; top: 54%; }
+  .tool-in { background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 30px -14px rgb(4 37 26 / 30%); overflow: hidden; animation: bob 5s ease-in-out infinite; animation-delay: calc(var(--i) * -0.8s); position: relative; }
+  .tool:nth-child(even) .tool-in { animation-duration: 6s; }
+  @keyframes bob { 50% { transform: translate3d(0, -6px, 0); } }
+  .tool.hit .tool-in { animation: hit .45s ease, bob 5s ease-in-out infinite; }
+  @keyframes hit { 30% { transform: scale(1.04); box-shadow: 0 0 0 3px var(--gold); } }
+  .tool-bar { display: flex; align-items: center; gap: 4px; padding: 7px 9px; border-bottom: 1px solid var(--line); font-size: 11px; color: var(--ink-3); white-space: nowrap; overflow: hidden; }
+  .tool-bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--line-2); flex: none; }
+  .tool-bar span { margin-left: 4px; overflow: hidden; text-overflow: ellipsis; }
+  .tool-body { padding: 9px; height: 92px; font-size: 11px; overflow: hidden; }
+  .tool-kind { position: absolute; right: 8px; bottom: 7px; font-size: 10.5px; font-weight: 600; color: var(--ink-2); background: var(--paper); border-radius: 6px; padding: 2px 6px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .grid span { background: #fff; height: 15px; font-size: 9.5px; padding: 0 3px; line-height: 15px; overflow: hidden; }
+  .grid .hd { background: #f2f4f3; font-weight: 600; }
+  .grid .bad { color: var(--red); font-weight: 700; background: var(--red-soft); }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .cols div { background: var(--paper); border-radius: 6px; padding: 4px; display: grid; gap: 3px; align-content: start; min-height: 70px; }
+  .cols b { font-size: 9.5px; }
+  .cols em { display: block; height: 12px; border-radius: 3px; background: #fff; border: 1px solid var(--line); }
+  .lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .lines li { display: flex; justify-content: space-between; padding: 4px 6px; border-radius: 6px; background: var(--paper); }
+  .lines s { text-decoration: none; color: var(--ink-3); }
+  .lines s.warn { color: var(--red); font-weight: 600; }
+  pre { margin: 0; font: 10px/1.6 ui-monospace, Menlo, monospace; color: var(--ink-2); white-space: pre; }
+  .bubbles { display: grid; gap: 4px; }
+  .bubbles p { margin: 0; padding: 4px 8px; border-radius: 10px 10px 10px 3px; background: var(--paper); width: fit-content; max-width: 90%; }
+  .bubbles p.me { justify-self: end; background: var(--green-soft); border-radius: 10px 10px 3px 10px; }
+
+  .cursor { position: absolute; left: 0; top: 0; z-index: 7; opacity: 0; transition: transform .45s cubic-bezier(.4, 0, .2, 1), opacity .3s ease; will-change: transform; transform: translate3d(50%, 80%, 0); filter: drop-shadow(0 2px 3px rgb(0 0 0 / 25%)); overflow: visible; }
+  .cursor.click { animation: press .3s ease; }
+  @keyframes press { 50% { scale: .82; } }
+  .merge[data-phase='chaos'] .cursor { opacity: 1; }
+
+  .merge[data-phase='merge'] .tool, .merge[data-phase='done'] .tool { transform: translate3d(var(--tx), var(--ty), 0) scale(.25); opacity: 0; }
+
+  .poof { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 3px solid var(--gold); opacity: 0; z-index: 4; pointer-events: none; }
+  .merge[data-phase='done'] .poof { animation: poof .8s ease-out; }
+  @keyframes poof { 0% { opacity: .9; transform: scale(.2); } 100% { opacity: 0; transform: scale(4); } }
+
+  .merge-app { position: absolute; left: 50%; top: 52%; width: min(780px, 96%); z-index: 3; opacity: 0; transform: translate3d(-50%, -50%, 0) scale(.6); transition: transform .8s cubic-bezier(.2, .9, .2, 1.05), opacity .35s ease; will-change: transform, opacity; pointer-events: none; }
+  .merge[data-phase='done'] .merge-app { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1); }
+  .app-body { display: grid; grid-template-columns: 170px minmax(0, 1fr); min-height: 300px; }
+  .app-body aside { border-right: 1px solid var(--line); padding: 12px 10px; display: grid; gap: 2px; align-content: start; background: #fbfcfb; }
+  .app-logo { padding: 2px 8px 10px; }
+  .app-body aside span { font-size: 13px; padding: 7px 10px; border-radius: 8px; color: var(--ink-2); opacity: 0; transform: translate3d(-6px, 0, 0); transition: opacity .35s ease, transform .35s ease; transition-delay: calc(.35s + var(--k) * 50ms); }
+  .app-body aside span.on { background: var(--green-soft); color: var(--green); font-weight: 600; }
+  .merge[data-phase='done'] .app-body aside span { opacity: 1; transform: none; }
+  .app-main { padding: 16px; }
+  .app-bars { display: flex; align-items: flex-end; gap: 10px; height: 130px; padding: 10px 4px 0; border-top: 1px solid var(--line); }
+  .app-bars i { flex: 1; height: 100%; border-radius: 6px 6px 2px 2px; background: var(--green); transform-origin: bottom; transform: scaleY(0); transition: transform .7s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(.5s + var(--k) * 60ms); }
+  .app-bars i:last-child { background: var(--gold); }
+  .merge[data-phase='done'] .app-bars i { transform: scaleY(var(--h)); }
+
+  @media (max-width: 760px) {
+    .merge { height: 640px; }
+    .tool { width: 46%; }
+    .tool-sheet { left: 2%; top: 6%; } .tool-crm { left: 52%; top: 8%; }
+    .tool-acct { left: 0%; top: 37%; } .tool-csv { left: 52%; top: 39%; }
+    .tool-ship { left: 3%; top: 68%; } .tool-chat { left: 52%; top: 70%; }
+    .app-body { grid-template-columns: minmax(0, 1fr); }
+    .app-body aside { display: flex; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--line); }
+    .app-body aside span { padding: 5px 8px; font-size: 12px; }
+    .app-logo { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tool { display: none; }
+    .merge { height: auto; min-height: 420px; }
+    .merge-app { position: relative; left: auto; top: auto; transform: none; margin: 40px auto 0; opacity: 1; }
+    .merge-tag.before, .cursor, #merge-replay { display: none; }
+  }
+</style>
