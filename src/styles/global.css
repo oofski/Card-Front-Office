@@ -186,7 +186,7 @@ h3 { font-size: clamp(20px, 2vw, 24px); line-height: 1.2; }
 .bar-row b { text-align: right; font-weight: 600; }
 
 /* Hero visual: app + floating cards */
-.hero-visual { position: relative; padding: 84px 0 36px 24px; }
+.hero-visual { position: relative; padding: 24px 0 36px 24px; }
 .hero-visual .frame { position: relative; z-index: 1; }
 .chip-float { position: absolute; z-index: 3; left: 0; bottom: 0; background: var(--white); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lg); padding: 12px 14px; display: flex; gap: 12px; align-items: center; font-size: 13px; }
 .chip-float .ico { width: 36px; height: 36px; border-radius: 10px; background: var(--gold-soft); display: grid; place-items: center; color: var(--gold-ink); }
@@ -196,7 +196,7 @@ h3 { font-size: clamp(20px, 2vw, 24px); line-height: 1.2; }
 .chip-float.top .track i { display: block; height: 100%; width: 83%; background: var(--green); border-radius: 99px; }
 .chip-float b { display: block; font: 650 17px/1.1 var(--display); font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) {
-  .hero-visual { padding: 84px 0 30px; }
+  .hero-visual { padding: 16px 0 30px; }
   .chip-float.top { right: 0; }
       .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kpis .kpi:nth-child(3) { display: none; }
