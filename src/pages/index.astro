@@ -61,6 +61,88 @@ const jsonLd = [{
         <div class="hero-note"><span>Flat monthly pricing</span><span>No commission or per-card fees</span><span>QuickBooks sync</span></div>
       </div>
       <div class="hero-visual hero-wide">
+        <Mock kind="breaks" />
+        <div class="chip-float" aria-hidden="true">
+          <span class="ico"><Icon name="box" /></span>
+          <span><small class="muted">Cost per box</small><b>$142.50</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof" aria-label="Background">
+    <div class="wrap">
+      <p>Built and proven inside an operating card distributor.</p>
+      <div class="logo-slots" aria-label="Customer logos coming soon">
+        <span class="logo-slot">Founding customer</span>
+        <span class="logo-slot">Founding customer</span>
+        <span class="logo-slot">Founding customer</span>
+        <span class="logo-slot">Your logo here</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="kicker">The problem</span>
+      <h2>Fragmented systems. Unreliable margins.</h2>
+      <p class="lead">Most card businesses run revenue and operations across tools that were never designed to work together.</p>
+      <div class="tiles">
+        {problems.map((x) => (
+          <div class="tile reveal"><span class="ico"><Icon name={x.icon} /></span><div><h3>{x.t}</h3><p>{x.d}</p></div></div>
+        ))}
+      </div>
+      <p class="problem-foot reveal">Without a shared cost basis, <mark>no system can report true profit.</mark></p>
+    </div>
+  </section>
+
+  <Merge />
+
+  <section class="section flow">
+    <div class="wrap">
+      <span class="kicker" style="color:var(--gold)">The platform</span>
+      <h2>One system of record, from purchase order to profit.</h2>
+      <p class="lead">Every transaction carries its cost forward, so revenue, inventory and margin reconcile automatically.</p>
+      <ol class="flow-steps" style="list-style:none;padding:0">
+        {steps.map((s) => (
+          <li class="flow-step reveal"><span class="ico"><Icon name={s.icon} /></span><b>{s.t}</b><p>{s.d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <DataLayer />
+
+  <section class="section">
+    <div class="wrap">
+      <span class="kicker">Solutions</span>
+      <h2>Built for every operator in the hobby.</h2>
+      <div class="aud">
+        {audiences.map((a) => (
+          <a class="aud-card reveal" href={a.href}>
+            {a.tag && <span class="pill gold tag">{a.tag}</span>}
+            <h3>{a.t}</h3>
+            <p class="pain">{a.pain}</p>
+            <p class="promise">{a.promise}</p>
+            <span class="go">{a.cta} <Icon name="arrow" size={18} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" style="padding-top:0">
+    <div class="wrap">
+      {features.map((f, i) => (
+        <div class={`feature${i % 2 ? ' flip' : ''}`}>
+          <div class="reveal">
+            <span class="kicker">{f.k}</span>
+            <h3>{f.h}</h3>
+            <p>{f.p}</p>
+            <ul class="checks">{f.pts.map((x) => <li>{x}</li>)}</ul>
+          </div>
+          <div class="reveal"><Mock kind={f.kind as any} /></div>
+        </div>
       ))}
       <p class="sample center">Screens show invented sample data.</p>
     </div>
