@@ -1,0 +1,188 @@
+---
+import '../styles/global.css';
+import { SITE, NAV } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { title, description = SITE.description, jsonLd = [], noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`;
+const path = Astro.url.pathname;
+const canonical = new URL(path, SITE.url).href;
+const og = new URL('/og.png', SITE.url).href;
+const year = new Date().getFullYear();
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  url: SITE.url,
+  logo: new URL('/favicon.svg', SITE.url).href,
+  email: SITE.email,
+};
+---
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#f6f5f1" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={og} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={og} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;650;700&display=swap" />
+  <script type="application/ld+json" set:html={JSON.stringify([org, ...jsonLd])} />
+  <script is:inline>document.documentElement.classList.remove('no-js')</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hdr" id="hdr">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label={`${SITE.name} home`}><span class="logo-mark" aria-hidden="true"></span>{SITE.name}</a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          {NAV.map((item) => item.children ? (
+            <li class="has-menu">
+              <button type="button" aria-expanded="false" aria-haspopup="true">{item.label}
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </button>
+              <ul class="menu">
+                {item.children.map((c) => (
+                  <li><a href={c.href} aria-current={path === c.href ? 'page' : undefined}><strong>{c.label}</strong><span>{c.note}</span></a></li>
+                ))}
+              </ul>
+            </li>
+          ) : (
+            <li><a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="hdr-cta">
+        <a class="btn ghost sm" href="/demo/?plan=break-desk">Start for $29</a>
+        <a class="btn primary sm" href="/demo/">Book a demo</a>
+      </div>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
+    </div>
+  </header>
+  <nav class="mnav" id="mnav" aria-label="Mobile">
+    {NAV.map((item) => (
+      <>
+        <a href={item.href}>{item.label}</a>
+        {item.children?.map((c) => <a class="sub" href={c.href}>{c.label}</a>)}
+      </>
+    ))}
+    <div class="actions">
+      <a class="btn ghost" href="/demo/?plan=break-desk">Start for $29</a>
+      <a class="btn primary" href="/demo/">Book a demo</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="ftr-top">
+        <div>
+          <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"></span>{SITE.name}</a>
+          <p class="small">Revenue and operations for card shops, resellers and distributors. One flat monthly price. No commission, no per-card fees.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/product/">Overview</a></li>
+            <li><a href="/product/#inventory">Inventory</a></li>
+            <li><a href="/product/#breaks">Breaks &amp; streams</a></li>
+            <li><a href="/product/#money">Money &amp; P&amp;L</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <ul>
+            <li><a href="/solutions/card-shops/">Card shops</a></li>
+            <li><a href="/solutions/resellers/">Resellers &amp; breakers</a></li>
+            <li><a href="/solutions/distributors/">Distributors</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/demo/">Book a demo</a></li>
+            <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/legal/terms/">Terms of service</a></li>
+            <li><a href="/legal/privacy/">Privacy policy</a></li>
+            <li><a href="/legal/dpa/">Data processing</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ftr-bottom">
+        <span>&copy; {year} {SITE.name}. All rights reserved.</span>
+        <span>Whatnot, eBay, QuickBooks and Gmail are trademarks of their owners. {SITE.name} is not affiliated with them.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    {
+      const hdr = document.getElementById('hdr');
+      const onScroll = () => hdr?.classList.toggle('scrolled', window.scrollY > 8);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      const burger = document.querySelector<HTMLButtonElement>('.burger');
+      const mnav = document.getElementById('mnav');
+      burger?.addEventListener('click', () => {
+        const open = !mnav?.classList.contains('open');
+        mnav?.classList.toggle('open', open);
+        document.body.classList.toggle('menu-open', open);
+        burger.setAttribute('aria-expanded', String(open));
+        burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      });
+
+      for (const li of document.querySelectorAll<HTMLElement>('.has-menu')) {
+        const btn = li.querySelector('button');
+        btn?.addEventListener('click', () => {
+          const open = !li.classList.contains('open');
+          li.classList.toggle('open', open);
+          btn.setAttribute('aria-expanded', String(open));
+        });
+        li.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') { li.classList.remove('open'); btn?.setAttribute('aria-expanded', 'false'); btn?.focus(); }
+        });
+      }
+
+      const els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const en of entries) if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        }, { rootMargin: '0px 0px -8% 0px' });
+        els.forEach((el) => io.observe(el));
+      } else els.forEach((el) => el.classList.add('in'));
+    }
+  </script>
+</body>
+</html>

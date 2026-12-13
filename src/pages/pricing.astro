@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import Plans from '../components/Plans.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE, MATRIX, PLANS } from '../config/site';
+
+const faqs = [
+  { q: 'Do you take a cut of my sales?', a: `No. ${SITE.name} is one flat monthly price. There is no commission, no per-card fee and no per-scan credit, however much you sell.` },
+  { q: 'Are there fees on wire or ACH payments?', a: 'No. When a customer pays you by wire, ACH, check or cash, you record it in the app for free. The money goes straight to your bank, not through us.' },
+  { q: 'Does it replace QuickBooks?', a: `No. Keep QuickBooks for your books and your accountant. ${SITE.name} sends it invoices, payments and credit memos, so you stop typing them in by hand.` },
+  { q: 'Is it a register, price guide or card scanner?', a: `No. ${SITE.name} is the back office: buying, inventory, breaks, orders, shipping, payments and profit. It works alongside your register and the pricing tools you already use.` },
+  { q: 'Can I bring my spreadsheets?', a: 'Yes. Solo comes with import templates. Team includes a guided setup call, and a done-for-you import is $499 one time. Enterprise onboarding is quoted.' },
+  { q: 'What is the founding price?', a: 'The first 25 businesses on Team pay $79 a month instead of $99, locked for as long as the subscription stays active.' },
+  { q: 'Can I switch plans or cancel?', a: 'Yes. Move up or down any month. If you cancel, you can export all of your data as spreadsheets, and it stays available for 30 days.' },
+  { q: 'Which integrations are included?', a: 'Whatnot files (ledger, packing slips, listings) are on every plan, in beta. eBay files, Gmail, Google Drive, Easyship and QuickBooks come with Solo and up.' },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}];
+const cell = (v: boolean | string) => v === true ? '<span class="yes" role="img" aria-label="Included"></span>' : v === false ? '<span class="no" aria-label="Not included">&ndash;</span>' : `<span class="txt">${v}</span>`;
+---
+<Base title="Pricing" description={`${SITE.name} pricing: Break Desk $29, Solo $49, Team $99 ($79 founding price for the first 25), Enterprise by quote. One flat monthly price, no commission and no per-card fees.`} jsonLd={jsonLd}>
+  <section class="page-hero center">
+    <div class="wrap">
+      <span class="kicker">Pricing</span>
+      <h1>One flat price. Keep every dollar you sell.</h1>
+      <p class="lead">Plans are priced by the size of your team, never by cards, scans or sales. Unlimited inventory, orders and shows on every plan.</p>
+    </div>
+  </section>
+
+  <section class="section tight" style="padding-top:0">
+    <div class="wrap">
+      <Plans />
+
+      <div class="three" style="margin-top:56px">
+        <div class="card"><h3>Add-ons</h3>
+          <ul class="checks" style="margin-top:8px">
+            <li>Extra Team users, $12/month each</li>
+            <li>Website: product feed and checkout into sales orders, $49/month</li>
+            <li>Pricing: eBay comps and margin-safe prices, $29/month</li>
+            <li>Done-for-you data import, $499 one time</li>
+          </ul>
+        </div>
+        <div class="card"><h3>Every plan includes</h3>
+          <ul class="checks" style="margin-top:8px">
+            <li>Your own workspace on web and phone</li>
+            <li>Nightly backups, kept 30 days</li>
+            <li>Built-in manual and weekly updates</li>
+            <li>Full spreadsheet export, any time</li>
+          </ul>
+        </div>
+        <div class="card"><h3>Support</h3>
+          <ul class="checks" style="margin-top:8px">
+            <li>Break Desk and Solo: email, within 2 business days</li>
+            <li>Team: priority email, next business day, plus a setup call</li>
+            <li>Enterprise: named contact, 4 business hours, monthly check-in</li>
+          </ul>
+        </div>
+      </div>
+
+      <details class="disclose" id="compare">
+        <summary>Compare every feature</summary>
+        <div class="matrix-wrap">
+          <table class="matrix">
+            <caption class="sample" style="caption-side:bottom;padding:12px 16px;text-align:left">Prices in US dollars per month. Team shown at list price; founding price is $79 for the first 25 businesses.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                {PLANS.map((p) => <th scope="col" class={p.id === 'team' ? 'col-team' : ''}>{p.name}<small>{p.monthly ? `$${p.monthly}/mo` : 'Talk to sales'}</small></th>)}
+              </tr>
+            </thead>
+            {MATRIX.map((g) => (
+              <tbody>
+                <tr><th scope="rowgroup" colspan="5">{g.module}</th></tr>
+                {g.rows.map(([f, ...v]) => (
+                  <tr>
+                    <td>{f}</td>
+                    {v.map((x, i) => <td class={i === 2 ? 'col-team' : ''} set:html={cell(x)} />)}
+                  </tr>
+                ))}
+              </tbody>
+            ))}
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <h2 class="center">Questions</h2>
+      <div class="faq">
+        {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+      <p class="center muted" style="margin-top:32px">Not sure which plan? <a href="/demo/">Book 15 minutes</a> and we'll tell you.</p>
+    </div>
+  </section>
+
+  <CtaBand title="Not sure which plan fits?" body="Book a demo and we'll walk through your business and point you at the right one. No pressure to buy." />
+</Base>

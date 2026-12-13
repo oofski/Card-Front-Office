@@ -1,0 +1,152 @@
+---
+// Product screen mock-ups built in HTML. All figures are invented sample data.
+interface Props { kind: 'breaks' | 'inventory' | 'buying' | 'selling' | 'shipping' | 'money' | 'team' | 'admin' | 'reports'; }
+const { kind } = Astro.props;
+const titles: Record<string, [string, string, string?]> = {
+  breaks: ['Streaming', 'Tonight’s show', 'live'],
+  inventory: ['Inventory', 'Case 24-118'],
+  buying: ['Purchase orders', 'Board'],
+  selling: ['Sales orders', 'Board'],
+  shipping: ['Shipping', 'Packing bench'],
+  money: ['Payments', 'Owed to you'],
+  team: ['People', 'This week'],
+  admin: ['Admin', 'Workspace'],
+  reports: ['Reports', 'Profit by channel'],
+};
+const [crumb, sub, flag] = titles[kind];
+---
+<div class="frame" role="img" aria-label={`Sample ${crumb.toLowerCase()} screen in the app, with invented figures`}>
+  <div class="frame-bar">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="crumb">{crumb}</span><span>/ {sub}</span>
+    {flag === 'live' ? <span class="pill live gray">Live</span> : <span class="pill gray">Sample data</span>}
+  </div>
+  <div class="frame-body">
+    {kind === 'breaks' && (
+      <>
+        <div class="kpis">
+          <div class="kpi"><small>Sales tonight</small><b>$8,420</b><em>14 breaks</em></div>
+          <div class="kpi"><small>Box cost</small><b>$5,180</b><em style="color:var(--ink-3)">from stock</em></div>
+          <div class="kpi"><small>Profit after fees</small><b>$1,912</b><em>+22.7%</em></div>
+        </div>
+        <table class="mtable">
+          <thead><tr><th>Break</th><th class="r hide-sm">Spots</th><th class="r">Cost</th><th class="r">Profit</th></tr></thead>
+          <tbody>
+            <tr><td>Baseball hobby, half case</td><td class="r hide-sm">30</td><td class="r">$1,140</td><td class="r pos">+$386</td></tr>
+            <tr><td>Football PYT, 2 boxes</td><td class="r hide-sm">32</td><td class="r">$612</td><td class="r pos">+$148</td></tr>
+            <tr><td>Basketball random team</td><td class="r hide-sm">30</td><td class="r">$980</td><td class="r neg">&minus;$64</td></tr>
+            <tr><td>Soccer mixer</td><td class="r hide-sm">20</td><td class="r">$415</td><td class="r pos">+$121</td></tr>
+          </tbody>
+        </table>
+      </>
+    )}
+    {kind === 'inventory' && (
+      <>
+        <div class="kpis">
+          <div class="kpi"><small>Case cost</small><b>$1,710</b></div>
+          <div class="kpi"><small>Boxes left</small><b>8 of 12</b></div>
+          <div class="kpi"><small>Cost per box</small><b>$142.50</b><em>first in, first out</em></div>
+        </div>
+        <table class="mtable">
+          <thead><tr><th>Box</th><th>Where</th><th class="r">Cost</th><th class="r">Status</th></tr></thead>
+          <tbody>
+            <tr><td>118-01</td><td>Break room</td><td class="r">$142.50</td><td class="r"><span class="pill">In break #14</span></td></tr>
+            <tr><td>118-02</td><td>Break room</td><td class="r">$142.50</td><td class="r"><span class="pill">In break #14</span></td></tr>
+            <tr><td>118-05</td><td>Shelf B3</td><td class="r">$142.50</td><td class="r"><span class="pill gray">On hand</span></td></tr>
+            <tr><td>118-09</td><td>Wholesale</td><td class="r">$142.50</td><td class="r"><span class="pill gold">Held, SO-2207</span></td></tr>
+          </tbody>
+        </table>
+      </>
+    )}
+    {kind === 'buying' && (
+      <table class="mtable">
+        <thead><tr><th>PO</th><th>Supplier</th><th class="r hide-sm">Cases</th><th class="r">Status</th></tr></thead>
+        <tbody>
+          <tr><td>PO-1042</td><td>Supplier A</td><td class="r hide-sm">6</td><td class="r"><span class="pill gray">Draft</span></td></tr>
+          <tr><td>PO-1041</td><td>Supplier B</td><td class="r hide-sm">12</td><td class="r"><span class="pill gold">In transit</span></td></tr>
+          <tr><td>PO-1039</td><td>Supplier A</td><td class="r hide-sm">4 of 8</td><td class="r"><span class="pill gold">Part received</span></td></tr>
+          <tr><td>PO-1036</td><td>Supplier C</td><td class="r hide-sm">10</td><td class="r"><span class="pill">Received, paid</span></td></tr>
+          <tr><td>PO-1035</td><td>Supplier B</td><td class="r hide-sm">3</td><td class="r"><span class="pill red">Pay by Fri</span></td></tr>
+        </tbody>
+      </table>
+    )}
+    {kind === 'selling' && (
+      <table class="mtable">
+        <thead><tr><th>Order</th><th class="hide-sm">Rep</th><th class="r">Total</th><th class="r">Stage</th></tr></thead>
+        <tbody>
+          <tr><td>SO-2209 &middot; Shop</td><td class="hide-sm">Rep 1</td><td class="r">$3,240</td><td class="r"><span class="pill gray">Written</span></td></tr>
+          <tr><td>SO-2208 &middot; Drop-ship</td><td class="hide-sm">Rep 2</td><td class="r">$1,180</td><td class="r"><span class="pill gold">Ready to pack</span></td></tr>
+          <tr><td>SO-2207 &middot; Wholesale</td><td class="hide-sm">Rep 1</td><td class="r">$9,860</td><td class="r"><span class="pill gold">In hand</span></td></tr>
+          <tr><td>SO-2205 &middot; Online</td><td class="hide-sm">Rep 3</td><td class="r">$412</td><td class="r"><span class="pill">Shipped</span></td></tr>
+        </tbody>
+      </table>
+    )}
+    {kind === 'shipping' && (
+      <>
+        <div class="kpis">
+          <div class="kpi"><small>Buyers</small><b>86</b></div>
+          <div class="kpi"><small>Packed</small><b>71</b><em>15 to go</em></div>
+          <div class="kpi"><small>Count checks</small><b>2 flags</b><em style="color:var(--red)">review</em></div>
+        </div>
+        <table class="mtable">
+          <thead><tr><th>Buyer</th><th class="r">Cards</th><th class="r">Photo count</th><th class="r">Check</th></tr></thead>
+          <tbody>
+            <tr><td>buyer_0412</td><td class="r">7</td><td class="r">7</td><td class="r"><span class="pill">Match</span></td></tr>
+            <tr><td>buyer_1188</td><td class="r">3</td><td class="r">3</td><td class="r"><span class="pill">Match</span></td></tr>
+            <tr><td>buyer_0071</td><td class="r">5</td><td class="r">4</td><td class="r"><span class="pill red">1 short</span></td></tr>
+            <tr><td>buyer_0930</td><td class="r">12</td><td class="r">&ndash;</td><td class="r"><span class="pill gray">To pack</span></td></tr>
+          </tbody>
+        </table>
+      </>
+    )}
+    {kind === 'money' && (
+      <>
+        <div class="kpis">
+          <div class="kpi"><small>Owed to you</small><b>$24,860</b></div>
+          <div class="kpi"><small>Overdue</small><b>$3,920</b><em style="color:var(--red)">2 customers</em></div>
+          <div class="kpi"><small>Fees on wire/ACH</small><b>$0</b><em>recorded free</em></div>
+        </div>
+        <table class="mtable">
+          <thead><tr><th>Invoice</th><th class="hide-sm">Method</th><th class="r">Amount</th><th class="r">Status</th></tr></thead>
+          <tbody>
+            <tr><td>INV-3318</td><td class="hide-sm">Wire</td><td class="r">$9,860</td><td class="r"><span class="pill">Paid &middot; QB synced</span></td></tr>
+            <tr><td>INV-3316</td><td class="hide-sm">ACH</td><td class="r">$2,400</td><td class="r"><span class="pill gold">Part paid</span></td></tr>
+            <tr><td>INV-3309</td><td class="hide-sm">Net 15</td><td class="r">$3,240</td><td class="r"><span class="pill red">6 days late</span></td></tr>
+          </tbody>
+        </table>
+      </>
+    )}
+    {kind === 'team' && (
+      <table class="mtable">
+        <thead><tr><th>Person</th><th class="hide-sm">Role</th><th class="r">Hours</th><th class="r">Today</th></tr></thead>
+        <tbody>
+          <tr><td>Packer 1</td><td class="hide-sm">Packing</td><td class="r">31.5</td><td class="r"><span class="pill">Clocked in 4:02</span></td></tr>
+          <tr><td>Host 1</td><td class="hide-sm">Breaker</td><td class="r">18.0</td><td class="r"><span class="pill gold">Show at 7:00</span></td></tr>
+          <tr><td>Rep 2</td><td class="hide-sm">Sales</td><td class="r">36.25</td><td class="r"><span class="pill">Clocked in 9:15</span></td></tr>
+          <tr><td>Packer 2</td><td class="hide-sm">Packing</td><td class="r">22.0</td><td class="r"><span class="pill gray">Off</span></td></tr>
+        </tbody>
+      </table>
+    )}
+    {kind === 'admin' && (
+      <table class="mtable">
+        <thead><tr><th>Setting</th><th class="r">Status</th></tr></thead>
+        <tbody>
+          <tr><td>Nightly backup</td><td class="r"><span class="pill">Done 2:00 am</span></td></tr>
+          <tr><td>Data export</td><td class="r"><span class="pill gray">Spreadsheets, any time</span></td></tr>
+          <tr><td>QuickBooks</td><td class="r"><span class="pill">Connected</span></td></tr>
+          <tr><td>Phone sign-in approval</td><td class="r"><span class="pill">On</span></td></tr>
+          <tr><td>Who-did-what history</td><td class="r"><span class="pill gray">Kept</span></td></tr>
+        </tbody>
+      </table>
+    )}
+    {kind === 'reports' && (
+      <>
+        <div class="bar-row"><span>Whatnot</span><span class="track"><i style="width:82%"></i></span><b>$18.4k</b></div>
+        <div class="bar-row"><span>Wholesale</span><span class="track"><i style="width:64%"></i></span><b>$14.1k</b></div>
+        <div class="bar-row"><span>eBay</span><span class="track"><i style="width:31%"></i></span><b>$6.9k</b></div>
+        <div class="bar-row"><span>Shop</span><span class="track"><i style="width:22%"></i></span><b>$4.8k</b></div>
+        <div class="bar-row"><span>Shows</span><span class="track"><i class="gold" style="width:12%"></i></span><b>$2.7k</b></div>
+      </>
+    )}
+  </div>
+</div>

@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Mock from '../components/Mock.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Integrations from '../components/Integrations.astro';
+import { SITE, MODULES } from '../config/site';
+const mockFor: Record<string, any> = { inventory: 'inventory', buying: 'buying', selling: 'selling', breaks: 'breaks', shipping: 'shipping', money: 'money', team: 'team', admin: 'admin' };
+---
+<Base title="Product" description={`Every module in ${SITE.name}: inventory with cost per box, purchase orders, sales orders, breaks and streams, shipping, payments and P&L, team and admin.`}>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="kicker">Product</span>
+      <h1>Eight modules. One set of numbers.</h1>
+      <p class="lead">Each part of {SITE.name} hands its numbers to the next. A case bought on a PO becomes boxes at real cost, those boxes become breaks and orders, and every sale lands in one P&amp;L.</p>
+      <div class="actions">
+        <a class="btn primary" href="/demo/">Book a demo <span class="arr">&rarr;</span></a>
+        <a class="btn ghost" href="/pricing/">See what's in each plan</a>
+      </div>
+    </div>
+  </section>
+
+  <nav class="mod-nav" aria-label="Modules">
+    <div class="wrap">
+      {MODULES.map((m) => <a href={`#${m.id}`}>{m.name}</a>)}
+      <a href="#integrations">Integrations</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    {MODULES.map((m, i) => (
+      <section id={m.id} class={`feature${i % 2 ? ' flip' : ''}`} aria-labelledby={`h-${m.id}`}>
+        <div class="reveal">
+          <span class="kicker">{m.name}</span>
+          <h2 id={`h-${m.id}`} style="font-size:clamp(28px,3.4vw,42px)">{m.headline}</h2>
+          <p>{m.body}</p>
+          <ul class="checks">{m.points.map((p) => <li>{p}</li>)}</ul>
+        </div>
+        <div class="reveal"><Mock kind={mockFor[m.id]} /></div>
+      </section>
+    ))}
+    <p class="sample center">Screens show invented sample data.</p>
+  </div>
+
+  <section id="integrations" class="section">
+    <div class="wrap">
+      <span class="kicker">Integrations</span>
+      <h2>Connects to the rest of your stack.</h2>
+      <p class="lead">{SITE.name} does not replace QuickBooks, a price guide or a card scanner. It sits in the middle and keeps them fed.</p>
+      <Integrations />
+    </div>
+  </section>
+
+  <section class="section tight" style="padding-top:0">
+    <div class="wrap three">
+      <div class="card reveal"><h3>Web and phone</h3><p class="muted">Your own workspace in the browser, installable on any phone. Packers and breakers get a floor home made for the bench.</p></div>
+      <div class="card reveal"><h3>Your data stays yours</h3><p class="muted">Each business is walled off from every other. Nightly backups, and a full spreadsheet export whenever you want it.</p></div>
+      <div class="card reveal"><h3>Built-in manual</h3><p class="muted">Every screen is documented in plain English, with a change log of what's new each week.</p></div>
+    </div>
+  </section>
+
+  <CtaBand title="See your own numbers in it." />
+
+  <script>
+    {
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('.mod-nav a')];
+      const map = new Map(links.map((a) => [a.getAttribute('href')!.slice(1), a]));
+      const spy = new IntersectionObserver((es) => {
+        for (const e of es) if (e.isIntersecting) {
+          links.forEach((l) => l.classList.remove('on'));
+          const a = map.get(e.target.id); a?.classList.add('on');
+          a?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      map.forEach((_, id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+    }
+  </script>
+</Base>

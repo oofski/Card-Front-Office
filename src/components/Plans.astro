@@ -1,0 +1,59 @@
+---
+import { PLANS } from '../config/site';
+const fmt = (n: number) => '$' + n.toLocaleString('en-US');
+---
+<div class="center">
+  <div class="billing-toggle" role="group" aria-label="Billing period">
+    <button type="button" data-bill="monthly" aria-pressed="true">Monthly</button>
+    <button type="button" data-bill="annual" aria-pressed="false">Annual <span class="save">2 months free</span></button>
+  </div>
+</div>
+<div class="plans">
+  {PLANS.map((p) => (
+    <article class={`plan${p.featured ? ' featured' : ''}`} aria-labelledby={`plan-${p.id}`}>
+      {p.featured && <span class="pill gold flag">Founding price for the first 25</span>}
+      <h3 id={`plan-${p.id}`}>{p.name}</h3>
+      <p class="blurb">{p.blurb}</p>
+      {p.monthly === null ? (
+        <>
+          <div class="price"><b>Custom</b></div>
+          <p class="price-note">Annual agreement, quoted to your business. Onboarding included.</p>
+        </>
+      ) : (
+        <>
+          <div class="price"
+            data-m={fmt(p.founding ?? p.monthly)} data-a={fmt((p.founding ?? p.monthly) * 10)}>
+            {p.founding && <s data-m={fmt(p.monthly)} data-a={fmt(p.monthly * 10)}>{fmt(p.monthly)}</s>}
+            <b>{fmt(p.founding ?? p.monthly)}</b><span class="per" data-m="/month" data-a="/year">/month</span>
+          </div>
+          <p class="price-note">
+            {p.founding
+              ? <><span class="gold">Locked for as long as you stay.</span> List price {fmt(p.monthly)}/month after the first 25 businesses.</>
+              : <span class="ann" data-m={`Or ${fmt(p.monthly * 10)} a year, 2 months free.`} data-a={`Billed yearly. That's ${fmt(p.monthly)} a month for 10 months.`}>Or {fmt(p.monthly * 10)} a year, 2 months free.</span>}
+          </p>
+        </>
+      )}
+      <a class={`btn ${p.featured ? 'primary' : 'ghost'}`} href={p.cta.href}>{p.cta.label}</a>
+      <p class="users">{p.users}</p>
+      <ul class="checks">{p.highlights.map((h) => <li>{h}</li>)}</ul>
+    </article>
+  ))}
+</div>
+<div class="promise-strip">
+  <span>No commission on your sales</span><span>No per-card or per-scan fees</span><span>Unlimited inventory and orders</span><span>Export everything, any time</span>
+</div>
+<script>
+  {
+    const btns = document.querySelectorAll<HTMLButtonElement>('[data-bill]');
+    const set = (mode: string) => {
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.bill === mode)));
+      const key = mode === 'annual' ? 'a' : 'm';
+      document.querySelectorAll<HTMLElement>('.price').forEach((el) => {
+        const b = el.querySelector('b'); if (b && el.dataset[key]) b.textContent = el.dataset[key]!;
+        el.querySelectorAll<HTMLElement>('s, .per').forEach((x) => { if (x.dataset[key]) x.textContent = x.dataset[key]!; });
+      });
+      document.querySelectorAll<HTMLElement>('.ann').forEach((x) => { if (x.dataset[key]) x.textContent = x.dataset[key]!; });
+    };
+    btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.bill!)));
+  }
+</script>

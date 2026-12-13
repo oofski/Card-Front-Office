@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, PLANS } from '../config/site';
+const types = [['shop', 'Card shop'], ['breaker', 'Breaker / live seller'], ['reseller', 'Singles or eBay reseller'], ['distributor', 'Distributor / wholesaler'], ['dealer', 'Show dealer']];
+const channels = ['Whatnot', 'eBay', 'Shop counter', 'Wholesale', 'Card shows', 'Own website'];
+const sizes = ['Just me', '2–5', '6–15', '16+'];
+---
+<Base title="Book a demo" description={`Book a 30-minute demo of ${SITE.name}. See your own boxes, breaks and orders in the app, and find the right plan.`}>
+  <section class="page-hero" style="padding-bottom:clamp(64px,8vw,104px)">
+    <div class="wrap two">
+      <div>
+        <span class="kicker">Book a demo</span>
+        <h1>See your own business in it.</h1>
+        <p class="lead">A 30-minute call with someone who has run a card business. Tell us how you buy, sell and ship, and we'll show you exactly how it works in {SITE.name}.</p>
+        <ul class="checks">
+          <li>Walk through a real show night or a wholesale order</li>
+          <li>Bring a spreadsheet and we'll load it for the call</li>
+          <li>Leave knowing which plan fits, or that we're not a fit</li>
+        </ul>
+        <div class="card" style="margin-top:32px;background:var(--gold-soft);border-color:transparent">
+          <p style="margin:0"><strong>Founding offer.</strong> The first 25 businesses on Team pay $79 a month instead of $99, locked for as long as they stay.</p>
+        </div>
+      </div>
+      <div class="card" style="box-shadow:var(--shadow-lg)">
+        <form class="form" id="demo-form" novalidate data-endpoint={SITE.formEndpoint}>
+          <div class="row2">
+            <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required /></div>
+            <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+          </div>
+          <div class="field"><label for="f-biz">Business name</label><input id="f-biz" name="business" autocomplete="organization" required /></div>
+          <div class="field">
+            <fieldset>
+              <legend>What kind of business? <span class="hint">Pick the closest</span></legend>
+              <div class="opts">
+                {types.map(([v, l]) => <label class="opt"><input type="radio" name="type" value={v} required /><span>{l}</span></label>)}
+              </div>
+            </fieldset>
+          </div>
+          <div class="field">
+            <fieldset>
+              <legend>Where do you sell? <span class="hint">Pick all that apply</span></legend>
+              <div class="opts">
+                {channels.map((c) => <label class="opt"><input type="checkbox" name="channels" value={c} /><span>{c}</span></label>)}
+              </div>
+            </fieldset>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f-size">Team size</label>
+              <select id="f-size" name="size">{sizes.map((s) => <option>{s}</option>)}</select>
+            </div>
+            <div class="field">
+              <label for="f-plan">Plan you're looking at</label>
+              <select id="f-plan" name="plan">
+                <option value="">Not sure yet</option>
+                {PLANS.map((p) => <option value={p.id}>{p.name}</option>)}
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="f-tools">What do you use today? <span class="hint">Optional</span></label><textarea id="f-tools" name="tools" placeholder="For example: a cost spreadsheet, Whatnot exports, QuickBooks, a shipping app"></textarea></div>
+          <p class="err" id="f-err" role="alert" hidden></p>
+          <button class="btn primary" type="submit" style="width:100%">Request a demo <span class="arr">&rarr;</span></button>
+          <p class="sample" style="margin:0">We'll use these details only to set up your demo. See the <a href="/legal/privacy/">privacy policy</a>.</p>
+        </form>
+        <div class="form-done" id="demo-done" role="status" aria-live="polite" tabindex="-1">
+          <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h2 style="font-size:28px">Thanks, we've got it.</h2>
+          <p class="muted" id="done-msg">We'll email you within one business day with times for your demo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    {
+      const form = document.getElementById('demo-form') as HTMLFormElement | null;
+      const done = document.getElementById('demo-done');
+      const err = document.getElementById('f-err');
+      const params = new URLSearchParams(location.search);
+      const plan = params.get('plan');
+      const type = params.get('type');
+      if (form && plan) (form.elements.namedItem('plan') as HTMLSelectElement).value = plan;
+      if (form && type) form.querySelector<HTMLInputElement>(`input[name=type][value="${CSS.escape(type)}"]`)?.click();
+
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!err) return;
+        err.hidden = true;
+        if (!form.checkValidity()) {
+          const bad = form.querySelector<HTMLInputElement>(':invalid');
+          err.textContent = bad?.type === 'email' && bad.value ? 'Please enter a valid email address.' : 'Please fill in your name, email, business name and business type.';
+          err.hidden = false;
+          bad?.focus();
+          return;
+        }
+        const data: Record<string, string | string[]> = {};
+        new FormData(form).forEach((v, k) => {
+          const val = String(v);
+          if (k === 'channels') ((data[k] ??= []) as string[]).push(val); else data[k] = val;
+        });
+        const endpoint = form.dataset.endpoint;
+        const btn = form.querySelector('button');
+        if (endpoint) {
+          btn?.setAttribute('disabled', '');
+          try {
+            const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+            if (!r.ok) throw new Error(String(r.status));
+          } catch {
+            err.textContent = 'Something went wrong sending that. Please try again, or email us.';
+            err.hidden = false;
+            btn?.removeAttribute('disabled');
+            return;
+          }
+        } else {
+          const msg = document.getElementById('done-msg');
+          if (msg) msg.textContent = 'Preview mode: this form is not connected yet, so nothing was sent.';
+        }
+        form.hidden = true;
+        done?.classList.add('show');
+        done?.focus();
+      });
+    }
+  </script>
+</Base>

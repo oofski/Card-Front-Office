@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../config/site';
+const beliefs = [
+  { t: 'Flat price, no cut', d: 'Software that takes a percentage gets more expensive exactly when you start doing well. We charge for the size of your team, never for what you sell.' },
+  { t: 'Real cost, real profit', d: 'A sale is only good news if you know what the box cost. Everything we build starts from the cost of the case and ends at the profit on the order.' },
+  { t: 'Built on the floor', d: 'Every screen was used on real show nights and real wholesale orders before it was written up here. If it slowed the packing bench down, it didn’t ship.' },
+  { t: 'Your data is yours', d: 'Your workspace is walled off from every other business, backed up nightly, and exportable as spreadsheets whenever you want it.' },
+];
+---
+<Base title="About" description={`Why ${SITE.name} exists: back-office software for card businesses, built and run every day inside a working card distributor. Flat monthly pricing, no commission.`}>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="kicker">About</span>
+      <h1>Built inside a card business, for card businesses.</h1>
+      <p class="lead">{SITE.name} started as the system one card distributor built for itself, because nothing on the market knew what a case cost, what a break made or which rep had already sold the last box.</p>
+    </div>
+  </section>
+
+  <section class="section tight" style="padding-top:0">
+    <div class="wrap two">
+      <div class="prose reveal">
+        <h2 style="margin-top:0">The story</h2>
+        <p>The business behind {SITE.name} buys sealed product by the case, sells it wholesale and runs live breaks several nights a week. For years that meant a cost spreadsheet, a stack of exports, QuickBooks typed in by hand and a group chat to keep the packing bench straight.</p>
+        <p>So we built one system for all of it: purchase orders, inventory at real cost, breaks, sales orders, packing, payments and the P&amp;L. It runs that business every day.</p>
+        <p>{SITE.name} is that system, rebuilt so any card shop, reseller or distributor can have their own workspace, for one flat monthly price.</p>
+      </div>
+      <div class="card placeholder reveal">
+        <span class="ph-label">Placeholder: founder photo and note</span>
+        <p class="muted">A short note from the founder, with a photo, goes here. Who you are, why you built it, and how to reach you directly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <h2>What we believe</h2>
+      <div class="aud" style="margin-top:28px">
+        {beliefs.map((b) => <div class="card reveal"><h3>{b.t}</h3><p class="muted">{b.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap two" style="align-items:center">
+      <div>
+        <h2>Get in touch</h2>
+        <p class="lead">Questions, partnerships or press: email us and a person will reply.</p>
+      </div>
+      <div class="card">
+        <p><strong>General</strong><br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+        <p><strong>Sales</strong><br /><a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a></p>
+        <p class="sample">Addresses go live once the domain is set up.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

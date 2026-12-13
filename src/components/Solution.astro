@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import Mock from './Mock.astro';
+import Icon from './Icon.astro';
+import CtaBand from './CtaBand.astro';
+
+interface Block { kind: any; k: string; h: string; p: string; pts: string[] }
+interface Props {
+  seo: { title: string; description: string };
+  kicker: string;
+  h1: string;
+  lead: string;
+  primary: { label: string; href: string };
+  secondary: { label: string; href: string };
+  heroMock: any;
+  pains: { icon: string; t: string; d: string }[];
+  blocks: Block[];
+  plan: { name: string; why: string; href: string };
+  extra?: { id?: string; h: string; p: string; pts: string[] };
+  cta?: { title: string; body?: string };
+}
+const p = Astro.props;
+---
+<Base title={p.seo.title} description={p.seo.description}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">{p.kicker}</span>
+        <h1 style="font-size:clamp(38px,5.6vw,64px)">{p.h1}</h1>
+        <p class="lead">{p.lead}</p>
+        <div class="actions">
+          <a class="btn primary" href={p.primary.href}>{p.primary.label} <span class="arr">&rarr;</span></a>
+          <a class="btn ghost" href={p.secondary.href}>{p.secondary.label}</a>
+        </div>
+      </div>
+      <div class="hero-visual" style="padding-left:0"><Mock kind={p.heroMock} /></div>
+    </div>
+  </section>
+
+  <section class="section tight" style="background:var(--white);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <h2 style="font-size:clamp(26px,3vw,36px)">Sound familiar?</h2>
+      <div class="tiles" style="margin-top:24px">
+        {p.pains.map((x) => (
+          <div class="tile reveal" style="background:var(--paper)"><span class="ico" style="background:var(--white)"><Icon name={x.icon} /></span><div><h3>{x.t}</h3><p>{x.d}</p></div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      {p.blocks.map((b, i) => (
+        <div class={`feature${i % 2 ? ' flip' : ''}`}>
+          <div class="reveal">
+            <span class="kicker">{b.k}</span>
+            <h3>{b.h}</h3>
+            <p>{b.p}</p>
+            <ul class="checks">{b.pts.map((x) => <li>{x}</li>)}</ul>
+          </div>
+          <div class="reveal"><Mock kind={b.kind} /></div>
+        </div>
+      ))}
+      <p class="sample center">Screens show invented sample data.</p>
+    </div>
+  </section>
+
+  {p.extra && (
+    <section id={p.extra.id} class="section tight" style="padding-top:0">
+      <div class="wrap">
+        <div class="card reveal two" style="align-items:center">
+          <div><h2 style="font-size:clamp(26px,3vw,36px)">{p.extra.h}</h2><p class="muted">{p.extra.p}</p></div>
+          <ul class="checks" style="margin:0">{p.extra.pts.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section tight" style="padding-top:0">
+    <div class="wrap">
+      <div class="two">
+        <div class="card reveal" style="background:var(--green-soft);border-color:transparent">
+          <span class="kicker">Recommended plan</span>
+          <h3 style="font-size:28px">{p.plan.name}</h3>
+          <p>{p.plan.why}</p>
+          <a class="btn primary" href={p.plan.href}>Compare plans <span class="arr">&rarr;</span></a>
+        </div>
+        <div class="card placeholder reveal">
+          <span class="ph-label">Placeholder: founding customer story</span>
+          <blockquote class="muted">A quote from one of our first customers will go here once they've run a month on the product.</blockquote>
+          <p class="small muted" style="margin-top:16px">We'll only publish real stories, with permission.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title={p.cta?.title} body={p.cta?.body} />
+</Base>

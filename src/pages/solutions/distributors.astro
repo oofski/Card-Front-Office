@@ -1,0 +1,26 @@
+---
+import Solution from '../../components/Solution.astro';
+import { SITE } from '../../config/site';
+---
+<Solution
+  seo={{ title: 'For distributors and wholesalers', description: `${SITE.name} for sealed-product distributors: purchase orders and allotments, cost per box, wholesale sales orders, terms, drop-ship and QuickBooks sync. Built inside a working card distributor.` }}
+  kicker="For distributors & wholesalers"
+  h1="Purchase to invoice, every box costed."
+  lead={`${SITE.name} was built and is run every day inside a working card distributor. POs and allotments, receiving, wholesale orders, terms, drop-ships and QuickBooks, in one system your whole team can see.`}
+  primary={{ label: 'Book a demo', href: '/demo/?type=distributor' }}
+  secondary={{ label: 'Talk to sales', href: '/demo/?plan=enterprise' }}
+  heroMock="selling"
+  pains={[
+    { icon: 'chat', t: 'Allotments by email', d: 'What you were promised, what arrived and what is still coming, spread across inboxes.' },
+    { icon: 'users', t: 'Two reps, one case', d: 'The same case sold twice because nobody saw the other order.' },
+    { icon: 'book', t: 'Terms nobody chases', d: 'Net-15 turns into net-45 when reminders depend on memory.' },
+  ]}
+  blocks={[
+    { kind: 'buying', k: 'Buying', h: 'POs that match what arrived.', p: 'Raise a PO, email it as a PDF, receive part-deliveries line by line and pay the supplier. Fill a PO straight from a supplier’s message.', pts: ['PO board, draft to received', 'On its way and in transit views', 'Supplier payments and supplier book'] },
+    { kind: 'selling', k: 'Wholesale orders', h: 'Every rep, every order, live.', p: 'Several reps write orders at once, with stock holds so a case is never sold twice. Handoffs move each order from written to packed to shipped.', pts: ['Salesperson on every order', 'Stock holds on the selling desk', 'Drop-ship end to end'] },
+    { kind: 'money', k: 'Terms & payments', h: 'Get paid on the terms you set.', p: 'Wire, ACH and check payments recorded with no fees. Overdue lists and reminders go out from each rep’s own email, and everything syncs to QuickBooks.', pts: ['Terms and part payments', 'Reminders by email and text', 'QuickBooks invoices and credit memos'] },
+  ]}
+  extra={{ h: 'Running more than one site?', p: 'Enterprise adds unlimited stock locations, supplier-shop buying with weekly tabs, owner corrections with an audit trail, and a named contact with monthly custom hours.', pts: ['Unlimited stock locations', 'Supplier-shop weekly tabs', 'Release approval and audit trail', 'Onboarding and custom work'] }}
+  plan={{ name: 'Team or Enterprise', why: 'Team covers 3 to 15 people selling and packing at once. Enterprise adds multiple sites, supplier-shop buying and custom work on an annual agreement.', href: '/pricing/' }}
+  cta={{ title: 'Bring your PO spreadsheet to the demo.', body: 'We’ll load it and show you your own cases, costs and orders in the app.' }}
+/>

@@ -1,0 +1,218 @@
+---
+import Base from '../layouts/Base.astro';
+import Mock from '../components/Mock.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Integrations from '../components/Integrations.astro';
+import { SITE, PLANS } from '../config/site';
+
+const problems = [
+  { icon: 'sheet', t: 'The cost spreadsheet', d: 'Case costs typed in once, out of date by Friday.' },
+  { icon: 'file', t: 'The Whatnot export', d: 'Sales and fees, with no idea what the boxes cost.' },
+  { icon: 'book', t: 'QuickBooks', d: 'The books, filled in by hand at the end of the month.' },
+  { icon: 'list', t: 'The break tracker', d: 'Spots and buyers in a sheet nobody else can find.' },
+  { icon: 'truck', t: 'The shipping app', d: 'Labels and tracking, cut off from the order.' },
+  { icon: 'chat', t: 'The team group chat', d: 'Who packed what, and which case is spoken for.' },
+];
+const steps = [
+  { icon: 'cart', t: 'Buy', d: 'POs, allotments and supplier payments.' },
+  { icon: 'box', t: 'Stock', d: 'Cases and boxes at real cost.' },
+  { icon: 'live', t: 'Sell and break', d: 'Wholesale, shop, eBay and live shows.' },
+  { icon: 'ship', t: 'Ship', d: 'Pick, pack, count check, tracking.' },
+  { icon: 'dollar', t: 'Get paid', d: 'Wire, ACH, terms and reminders.' },
+  { icon: 'chart', t: 'Profit', d: 'Per box, per break, per channel.' },
+];
+const audiences = [
+  { href: '/solutions/card-shops/', t: 'Card shops', pain: 'Stock, consignment and the counter live in three places.', promise: 'One inventory, one P&L, and every shift on the schedule.', cta: 'See it for shops' },
+  { href: '/solutions/resellers/', t: 'Resellers & breakers', pain: 'You go live five nights a week and still don’t know which breaks made money.', promise: 'Cost per spot, profit per break, and packing done before the stream ends.', cta: 'See it for breakers', tag: 'From $29' },
+  { href: '/solutions/distributors/', t: 'Distributors & wholesalers', pain: 'Allotments, POs, terms and drop-ships run on email and memory.', promise: 'Purchase to invoice to QuickBooks, with every box costed.', cta: 'See it for distributors' },
+  { href: '/solutions/card-shops/#shows', t: 'Show dealers', pain: 'Cash, cards and inventory leave with you and come back different.', promise: 'Know what sold, what’s owed and what came home.', cta: 'See it for show dealers' },
+];
+const features = [
+  { kind: 'inventory', k: 'Inventory', h: 'Every box knows its cost.', p: 'Receive a case once. Its cost flows into every box, part-case, break and sale, first in, first out, by location.', pts: ['Cost per box, automatically', 'Barcode scan in and out', 'Holds, so a case is never sold twice'] },
+  { kind: 'breaks', k: 'Breaks & streams', h: 'Every break shows its profit.', p: 'Build a break from the boxes in stock, upload the Whatnot ledger after the show, and see profit per break with fees and giveaways counted.', pts: ['Break setup at real cost', 'Whatnot ledger upload (beta)', 'Streaming P&L by night and month'] },
+  { kind: 'shipping', k: 'Shipping', h: 'Every order ships right.', p: 'Packing slips become pick lists and packages per buyer. A photo count check catches the missing card before the parcel is sealed.', pts: ['Pick lists per break', 'Packing bench with count check', 'Tracking and returns'] },
+  { kind: 'money', k: 'Money', h: 'Every dollar lands in the right place.', p: 'Record wire, ACH and check payments with no fees, chase what’s overdue, and let invoices and payments sync to QuickBooks.', pts: ['No fees on wire, ACH or check', 'Terms, reminders and part payments', 'QuickBooks sync'] },
+  { kind: 'team', k: 'Team', h: 'Every person on the same page.', p: 'Roles keep the money screens with the owner. Schedules, a time clock and payroll sign-off keep the floor running.', pts: ['Roles and permissions', 'Schedule with phone alerts', 'Time clock and payroll sign-off'] },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: SITE.name,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web, iOS, Android',
+  description: SITE.description,
+  offers: PLANS.filter((p) => p.monthly).map((p) => ({ '@type': 'Offer', name: p.name, price: String(p.founding ?? p.monthly), priceCurrency: 'USD' })),
+}];
+---
+<Base jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">Revenue and operations for the card business</span>
+        <h1>Know what every box made you.</h1>
+        <p class="lead">{SITE.name} is the back office for card shops, resellers and distributors. Buying, inventory, breaks, orders, shipping and profit in one system, for one flat monthly price.</p>
+        <div class="actions">
+          <a class="btn primary" href="/demo/">Book a demo <span class="arr">&rarr;</span></a>
+          <a class="btn ghost" href="/demo/?plan=break-desk">Start with Break Desk, $29/mo</a>
+        </div>
+        <div class="hero-note"><span>No commission</span><span>No per-card fees</span><span>Wire and ACH recorded free</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="tcard" aria-hidden="true"><div class="face"></div></div>
+        <div class="tcard" aria-hidden="true" style="--d:-3s"><div class="face" style="animation-delay:-4s"></div></div>
+        <Mock kind="breaks" />
+        <div class="chip-float" aria-hidden="true">
+          <span class="ico"><Icon name="box" /></span>
+          <span><small class="muted">Cost per box</small><b>$142.50</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof" aria-label="Background">
+    <div class="wrap">
+      <p>Built and run every day inside a working card distributor.</p>
+      <div class="logo-slots" aria-label="Customer logos coming soon">
+        <span class="logo-slot">Founding customer</span>
+        <span class="logo-slot">Founding customer</span>
+        <span class="logo-slot">Founding customer</span>
+        <span class="logo-slot">Your logo here</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="kicker">The problem</span>
+      <h2>A spreadsheet and six apps.</h2>
+      <p class="lead">Most card businesses run on a stack of tools that were never meant to talk to each other.</p>
+      <div class="tiles">
+        {problems.map((x) => (
+          <div class="tile reveal"><span class="ico"><Icon name={x.icon} /></span><div><h3>{x.t}</h3><p>{x.d}</p></div></div>
+        ))}
+      </div>
+      <p class="problem-foot reveal">None of them know what the case cost you, <mark>so none of them know your profit.</mark></p>
+    </div>
+  </section>
+
+  <section class="section flow">
+    <div class="wrap">
+      <span class="kicker" style="color:var(--gold)">One system</span>
+      <h2>From case to customer, in one place.</h2>
+      <p class="lead">Every step hands its numbers to the next, so the profit at the end is real.</p>
+      <ol class="flow-steps" style="list-style:none;padding:0">
+        {steps.map((s) => (
+          <li class="flow-step reveal"><span class="ico"><Icon name={s.icon} /></span><b>{s.t}</b><p>{s.d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="kicker">Who it's for</span>
+      <h2>Built for every part of the hobby.</h2>
+      <div class="aud">
+        {audiences.map((a) => (
+          <a class="aud-card reveal" href={a.href}>
+            {a.tag && <span class="pill gold tag">{a.tag}</span>}
+            <h3>{a.t}</h3>
+            <p class="pain">{a.pain}</p>
+            <p class="promise">{a.promise}</p>
+            <span class="go">{a.cta} <Icon name="arrow" size={18} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" style="padding-top:0">
+    <div class="wrap">
+      {features.map((f, i) => (
+        <div class={`feature${i % 2 ? ' flip' : ''}`}>
+          <div class="reveal">
+            <span class="kicker">{f.k}</span>
+            <h3>{f.h}</h3>
+            <p>{f.p}</p>
+            <ul class="checks">{f.pts.map((x) => <li>{x}</li>)}</ul>
+          </div>
+          <div class="reveal"><Mock kind={f.kind as any} /></div>
+        </div>
+      ))}
+      <p class="sample center">Screens show invented sample data.</p>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--white);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <span class="kicker">Reporting</span>
+      <h2>See the whole business.</h2>
+      <p class="lead">The numbers owners ask for on a Sunday night, already added up.</p>
+      <div class="panels">
+        <div class="panel reveal" style="background:var(--paper)">
+          <h3>Profit by channel</h3><p class="small muted">This month</p>
+          <div class="big">$46,900</div>
+          <div class="bar-row"><span>Whatnot</span><span class="track"><i style="width:82%"></i></span><b>$18.4k</b></div>
+          <div class="bar-row"><span>Wholesale</span><span class="track"><i style="width:64%"></i></span><b>$14.1k</b></div>
+          <div class="bar-row"><span>eBay</span><span class="track"><i style="width:31%"></i></span><b>$6.9k</b></div>
+        </div>
+        <div class="panel reveal" style="background:var(--paper)">
+          <h3>Sales by rep</h3><p class="small muted">This week</p>
+          <div class="big">$31,420</div>
+          <div class="bar-row"><span>Rep 1</span><span class="track"><i style="width:74%"></i></span><b>$13.1k</b></div>
+          <div class="bar-row"><span>Rep 2</span><span class="track"><i style="width:58%"></i></span><b>$10.2k</b></div>
+          <div class="bar-row"><span>Rep 3</span><span class="track"><i style="width:46%"></i></span><b>$8.1k</b></div>
+        </div>
+        <div class="panel reveal" style="background:var(--paper)">
+          <h3>Cash owed to you</h3><p class="small muted">Today</p>
+          <div class="big">$24,860</div>
+          <div class="bar-row"><span>Current</span><span class="track"><i style="width:84%"></i></span><b>$20.9k</b></div>
+          <div class="bar-row"><span>1&ndash;15 days</span><span class="track"><i class="gold" style="width:13%"></i></span><b>$3.2k</b></div>
+          <div class="bar-row"><span>15+ days</span><span class="track"><i class="gold" style="width:4%"></i></span><b>$0.7k</b></div>
+        </div>
+      </div>
+      <p class="sample">Sample data.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="kicker">Connects to</span>
+      <h2>Works with the tools you already use.</h2>
+      <p class="lead">Keep QuickBooks for the books. {SITE.name} sends it clean invoices and payments instead of a month of typing.</p>
+      <Integrations />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="card" style="padding:clamp(28px,5vw,56px)">
+        <div class="two" style="align-items:center">
+          <div>
+            <span class="kicker">Pricing</span>
+            <h2>One flat price. No cut of your sales.</h2>
+            <p class="lead">Priced by the size of your team, not by cards, scans or sales. Unlimited inventory, orders and shows on every plan.</p>
+            <div class="actions"><a class="btn primary" href="/pricing/">Compare plans <span class="arr">&rarr;</span></a></div>
+          </div>
+          <div>
+            <table class="mtable" style="font-size:16px">
+              <tbody>
+                {PLANS.map((p) => (
+                  <tr>
+                    <td style="padding:16px 10px"><b style="font-family:var(--display)">{p.name}</b><br /><span class="small muted">{p.users}</span></td>
+                    <td class="r" style="padding:16px 10px">
+                      {p.monthly === null ? <b>Talk to sales</b> : p.founding ? <><b>${p.founding}/mo</b><br /><span class="small" style="color:var(--gold-ink)">founding price, first 25</span></> : <b>${p.monthly}/mo</b>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

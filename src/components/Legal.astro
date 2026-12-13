@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+interface Props { title: string; sections: [string, string][] }
+const { title, sections } = Astro.props;
+---
+<Base title={title} description={`${SITE.name} ${title.toLowerCase()}.`} noindex>
+  <section class="page-hero" style="padding-bottom:24px">
+    <div class="wrap"><span class="kicker">Legal</span><h1>{title}</h1></div>
+  </section>
+  <section class="section tight" style="padding-top:0">
+    <div class="wrap prose">
+      <div class="notice"><strong>Draft outline, not legal terms.</strong> This page lists what the final document will cover. It must be written or reviewed by a lawyer before {SITE.name} takes its first paid signup, and it is hidden from search engines until then.</div>
+      {sections.map(([h, p]) => <><h2>{h}</h2><p>{p}</p></>)}
+      <h2>Contact</h2>
+      <p>Questions about this document: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    </div>
+  </section>
+</Base>
