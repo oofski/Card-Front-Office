@@ -6,6 +6,7 @@ import CtaBand from '../components/CtaBand.astro';
 import Integrations from '../components/Integrations.astro';
 import Merge from '../components/Merge.astro';
 import DataLayer from '../components/DataLayer.astro';
+import BoxJourney from '../components/BoxJourney.astro';
 import { SITE, PLANS } from '../config/site';
 
 const problems = [
@@ -31,7 +32,7 @@ const audiences = [
   { href: '/solutions/card-shops/#shows', t: 'Show dealers', pain: 'Inventory and cash leave for every show and return unreconciled.', promise: 'Show inventory tracked by location, with costs on the P&L.', cta: 'Show dealers' },
 ];
 const features = [
-  { kind: 'inventory', k: 'Inventory', h: 'Inventory with a true cost basis.', p: 'Landed cost is captured at receiving and carried through every box, break and sale, first in, first out, by location.', pts: ['Automatic cost per unit', 'Barcode receiving and counts', 'Stock holds to prevent overselling'] },
+  { kind: 'inventory', k: 'Inventory', h: 'Inventory with a true cost basis.', p: 'Landed cost is captured at receiving and carried through every box, break and sale, first in, first out, by location.', pts: ['Serial number on every box', 'Automatic cost per unit', 'Stock holds to prevent overselling'] },
   { kind: 'breaks', k: 'Live commerce', h: 'Profitability by break and by show.', p: 'Breaks are built from inventory at cost. Marketplace ledgers reconcile after each show, with fees, giveaways and shipping accounted for.', pts: ['Break costing from live inventory', 'Whatnot ledger reconciliation (beta)', 'Streaming P&L by night and month'] },
   { kind: 'shipping', k: 'Fulfillment', h: 'Fulfillment with built-in accuracy checks.', p: 'Packing slips convert to pick lists and packages per buyer. Photo count verification flags discrepancies before a parcel ships.', pts: ['Pick lists by break', 'Photo count verification', 'Tracking and returns'] },
   { kind: 'money', k: 'Finance', h: 'Receivables and cash, under control.', p: 'Record wire, ACH and check payments at no cost, manage terms and collections, and sync invoices and payments to QuickBooks.', pts: ['No fees on wire, ACH or check', 'Terms, aging and automated reminders', 'QuickBooks sync'] },
@@ -112,6 +113,8 @@ const jsonLd = [{
   </section>
 
   <DataLayer />
+
+  <BoxJourney />
 
   <section class="section">
     <div class="wrap">

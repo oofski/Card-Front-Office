@@ -218,8 +218,8 @@ export const MODULES = [
     id: 'inventory',
     name: 'Inventory',
     headline: 'Inventory with a true cost basis.',
-    body: 'Receive a case and its cost flows into every box, part-case and break it becomes. First-in, first-out cost per box, by location, with barcode scans in and out.',
-    points: ['Cases, boxes and part-cases', 'Cost per box, first in first out', 'Barcode scan in and out, counts', 'Case labels, serials and Find a box', 'Stock movement log by location'],
+    body: 'Every box gets its own serial number at receiving, so you can trace it from the purchase order to the sale. Its cost flows into every box, part-case and break it becomes. First-in, first-out cost per box, by location, with barcode scans in and out.',
+    points: ['Serial number on every box, purchase to sale', 'Cases, boxes and part-cases', 'Cost per box, first in first out', 'Barcode scan in and out, counts', 'Case labels, serials and Find a box', 'Stock movement log by location'],
   },
   {
     id: 'buying',

@@ -1,0 +1,121 @@
+---
+// "Life of a box": one serialised box followed from purchase order to sale,
+// with the record each step writes. A token travels along the steps and each
+// event card lights up in turn. Transform/opacity only; static under reduced
+// motion. All figures are invented sample data.
+import Icon from './Icon.astro';
+const steps = [
+  { icon: 'cart', t: 'Purchased', d: 'PO-1041 · Supplier B', v: 'Landed cost $142.50' },
+  { icon: 'box', t: 'Received', d: 'Serial label printed, scanned in', v: 'Shelf B3' },
+  { icon: 'layers', t: 'Moved', d: 'Shelf B3 → Wholesale', v: 'By Packer 1, 2:14 pm' },
+  { icon: 'tag', t: 'Held', d: 'Reserved for SO-2207', v: 'No double-selling' },
+  { icon: 'ship', t: 'Shipped', d: 'Packed, photo checked', v: 'Tracking added' },
+  { icon: 'dollar', t: 'Sold', d: 'Paid by ACH · QuickBooks synced', v: 'Profit +$27.50 (16%)' },
+];
+---
+<section class="section bj-sec" aria-labelledby="bj-h">
+  <div class="wrap">
+    <div class="bj-head">
+      <div>
+        <span class="kicker">Box-level traceability</span>
+        <h2 id="bj-h">Every box has a serial number. Track it from purchase to sale.</h2>
+      </div>
+      <p class="lead">Every box gets its own serial number and label when it is received, carrying its cost and full history. See exactly where it came from, where it has been, who touched it, which order or break it went into, and what it earned.</p>
+    </div>
+
+    <div class="bj" id="bj" data-step="0">
+      <div class="bj-serial" aria-hidden="true">
+        <span class="bj-label"><span class="bj-bars"></span><span><small>Serial</small><b>CF-24118-0005</b></span></span>
+        <span class="muted small">Baseball hobby box · Case 24-118 · Box 5 of 12</span>
+      </div>
+      <div class="bj-track" aria-hidden="true">
+        <span class="bj-rail"><i></i></span>
+        <span class="bj-token"><span><Icon name="box" size={18} /></span></span>
+      </div>
+      <ol class="bj-steps">
+        {steps.map((s, i) => (
+          <li class="bj-step" style={`--n:${i}`}>
+            <span class="bj-ico"><Icon name={s.icon} size={18} /></span>
+            <b>{s.t}</b>
+            <span class="bj-d">{s.d}</span>
+            <span class="bj-v">{s.v}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="bj-points">
+      <div><b>Full history</b><span>Every scan, move, hold and sale is logged with who and when.</span></div>
+      <div><b>True cost to the box</b><span>Landed cost stays attached, so profit is exact on every sale or break.</span></div>
+      <div><b>Find any box by serial</b><span>Scan or type a serial number and see where the box is right now and everywhere it has been.</span></div>
+    </div>
+    <p class="sample">Illustration with invented sample data.</p>
+  </div>
+</section>
+
+<script>
+  {
+    const bj = document.getElementById('bj');
+    if (bj && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let t = 0, step = 0;
+      const tick = () => {
+        step = step >= 6 ? 0 : step + 1;
+        bj.dataset.step = String(step);
+        t = window.setTimeout(tick, step === 6 ? 2600 : step === 0 ? 500 : 1100);
+      };
+      new IntersectionObserver(([e]) => {
+        clearTimeout(t);
+        if (e.isIntersecting) { step = 0; bj.dataset.step = '0'; t = window.setTimeout(tick, 400); }
+      }, { threshold: 0.4 }).observe(bj);
+    } else if (bj) bj.dataset.step = '6';
+  }
+</script>
+
+<style>
+  .bj-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; align-items: end; }
+  .bj-head h2 { margin: 0; }
+  .bj-head .lead { margin: 0; }
+  .bj { margin-top: 44px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(20px, 3vw, 32px); box-shadow: var(--shadow-lg); }
+  .bj-serial { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 26px; }
+  .bj-label { display: inline-flex; align-items: center; gap: 12px; padding: 8px 14px 8px 10px; border-radius: 12px; background: var(--green-deep); color: #fff; }
+  .bj-label small { display: block; font-size: 11px; color: rgb(255 255 255 / 65%); line-height: 1.1; }
+  .bj-label b { font: 650 16px/1.2 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .02em; }
+  .bj-bars { width: 44px; height: 30px; border-radius: 4px; background: #fff repeating-linear-gradient(90deg, #04251a 0 2px, transparent 2px 3px, #04251a 3px 4px, transparent 4px 6px, #04251a 6px 9px, transparent 9px 10px); background-clip: content-box; padding: 4px; }
+  .bj-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--green-deep); color: #fff; font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; }
+
+  .bj-track { position: relative; height: 40px; margin-bottom: 14px; }
+  .bj-rail { position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 19px; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .bj-rail i { position: absolute; inset: 0; background: var(--gold); transform-origin: left center; transform: scaleX(calc((var(--p, 0)) / 5)); transition: transform 1s cubic-bezier(.4, 0, .2, 1); }
+  .bj-token { position: absolute; left: 0; top: 0; width: calc(100% / 6); height: 40px; display: grid; place-items: center; transform: translate3d(calc(var(--p, 0) * 100%), 0, 0); transition: transform 1s cubic-bezier(.4, 0, .2, 1); will-change: transform; }
+  .bj-token > span { width: 40px; height: 40px; border-radius: 12px; background: var(--green); color: #fff; display: grid; place-items: center; box-shadow: 0 8px 20px -6px rgb(0 138 82 / 55%); }
+  .bj[data-step='0'] { --p: 0; } .bj[data-step='1'] { --p: 0; } .bj[data-step='2'] { --p: 1; } .bj[data-step='3'] { --p: 2; }
+  .bj[data-step='4'] { --p: 3; } .bj[data-step='5'] { --p: 4; } .bj[data-step='6'] { --p: 5; }
+  .bj[data-step='0'] .bj-token > span { opacity: .4; }
+
+  .bj-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .bj-step { display: grid; gap: 4px; align-content: start; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--paper); font-size: 13px; opacity: .45; transition: opacity .4s ease, border-color .4s ease, background-color .4s ease; }
+  .bj-step b { font: 650 16px/1.2 var(--display); margin-top: 4px; }
+  .bj-d { color: var(--ink-2); }
+  .bj-v { color: var(--green); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .bj-ico { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: #fff; color: var(--ink-2); border: 1px solid var(--line); }
+  .bj[data-step='1'] .bj-step:nth-child(-n+1), .bj[data-step='2'] .bj-step:nth-child(-n+2), .bj[data-step='3'] .bj-step:nth-child(-n+3),
+  .bj[data-step='4'] .bj-step:nth-child(-n+4), .bj[data-step='5'] .bj-step:nth-child(-n+5), .bj[data-step='6'] .bj-step { opacity: 1; background: #fff; }
+  .bj[data-step='1'] .bj-step:nth-child(1), .bj[data-step='2'] .bj-step:nth-child(2), .bj[data-step='3'] .bj-step:nth-child(3),
+  .bj[data-step='4'] .bj-step:nth-child(4), .bj[data-step='5'] .bj-step:nth-child(5), .bj[data-step='6'] .bj-step:nth-child(6) { border-color: var(--green); }
+  .bj[data-step='6'] .bj-step:nth-child(6) { background: var(--green-soft); }
+
+  .bj-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+  .bj-points div { display: grid; gap: 4px; }
+  .bj-points b { font: 650 17px/1.3 var(--display); }
+  .bj-points span { color: var(--ink-2); font-size: 15px; }
+
+  @media (max-width: 900px) {
+    .bj-head, .bj-points { grid-template-columns: minmax(0, 1fr); }
+    .bj-track { display: none; }
+    .bj-steps { grid-template-columns: minmax(0, 1fr); }
+    .bj-step { grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; }
+    .bj-step .bj-ico { grid-row: span 3; }
+    .bj-step b { margin-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bj-step { opacity: 1; } }
+</style>
