@@ -1,12 +1,14 @@
 ---
-import { INTEGRATIONS } from '../config/site';
+import { INTEGRATIONS, SITE } from '../config/site';
+import BrandLogo from './BrandLogo.astro';
 ---
 <div class="integ">
   {INTEGRATIONS.map((i) => (
     <div class="integ-card reveal">
-      <div class="badge" style="background:var(--green-deep)" aria-hidden="true">{i.name[0]}</div>
-      <h3>{i.name}{i.beta && <span class="pill gold">Beta</span>}</h3>
+      <div class="integ-logo"><BrandLogo slug={i.slug} name={i.name} size={30} /></div>
+      <h3>{i.name}{i.beta && <span class="pill gray">Beta</span>}</h3>
       <p>{i.note}</p>
     </div>
   ))}
 </div>
+<p class="sample" style="margin-top:14px">Product names and logos belong to their owners and are shown only to identify the services {SITE.name} connects to. No endorsement or partnership is implied.</p>

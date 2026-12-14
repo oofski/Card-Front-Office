@@ -4,10 +4,11 @@
 // Everything moves with transform/opacity only, so it runs on the compositor.
 import { SITE } from '../config/site';
 import Logo from './Logo.astro';
+import BrandLogo from './BrandLogo.astro';
 const tools = [
-  { id: 'sheet', name: 'Inventory_costs_FINAL_v3.xlsx', kind: 'Spreadsheet' },
-  { id: 'crm', name: 'Contacts & deals', kind: 'CRM' },
-  { id: 'acct', name: 'Invoices', kind: 'Accounting' },
+  { id: 'sheet', name: 'Inventory_costs_FINAL_v3', kind: 'Google Sheets', slug: 'googlesheets' },
+  { id: 'crm', name: 'Contacts & deals', kind: 'HubSpot', slug: 'hubspot' },
+  { id: 'acct', name: 'Invoices', kind: 'QuickBooks', slug: 'quickbooks' },
   { id: 'csv', name: 'orders_export (7).csv', kind: 'Marketplace export' },
   { id: 'ship', name: 'Labels', kind: 'Shipping app' },
   { id: 'chat', name: '#warehouse', kind: 'Group chat' },
@@ -18,18 +19,18 @@ const mods = ['Inventory', 'Purchasing', 'Sales orders', 'Breaks', 'Fulfillment'
   <div class="wrap">
     <div class="center">
       <span class="kicker">Consolidation</span>
-      <h2 id="merge-h">Six tools out. One system in.</h2>
-      <p class="lead">Spreadsheets, CRM, accounting, marketplace exports, shipping and group chats, replaced by one connected platform with a single cost basis.</p>
+      <h2 id="merge-h">Six disconnected tools. One system of record.</h2>
+      <p class="lead">Spreadsheets, a CRM, accounting, marketplace exports, shipping and group chats stop being separate islands. Card Front Office becomes the operating system, and QuickBooks stays in sync as your ledger.</p>
     </div>
 
-    <div class="merge" id="merge" data-phase="idle" role="img" aria-label={`Animation: six separate business tools are clicked between, then merge into one ${SITE.name} window.`}>
+    <div class="merge" id="merge" data-phase="idle" role="img" aria-label={`Animation: six separate tools, including a spreadsheet, a CRM and accounting software, are clicked between, then merge into one ${SITE.name} window.`}>
       <span class="merge-tag before">Before: 6 tools, 40+ clicks a day</span>
       <span class="merge-tag after">After: one system of record</span>
 
       {tools.map((t, i) => (
         <div class={`tool tool-${t.id}`} style={`--i:${i}`} aria-hidden="true">
           <div class="tool-in">
-            <div class="tool-bar"><i></i><i></i><i></i><span>{t.name}</span></div>
+            <div class="tool-bar">{t.slug ? <BrandLogo slug={t.slug} name={t.kind} size={13} /> : <><i></i><i></i><i></i></>}<span>{t.name}</span></div>
             <div class="tool-body">
               {t.id === 'sheet' && (
                 <div class="grid">
@@ -83,7 +84,7 @@ const mods = ['Inventory', 'Purchasing', 'Sales orders', 'Breaks', 'Fulfillment'
       </div>
     </div>
     <div class="center"><button class="btn ghost sm" type="button" id="merge-replay">Replay</button></div>
-    <p class="sample center">Illustration. Tool names are generic examples.</p>
+    <p class="sample center">Illustration. Product names and logos are trademarks of their owners, shown for identification only.</p>
   </div>
 </section>
 

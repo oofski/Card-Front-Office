@@ -35,11 +35,15 @@ export const NAV = [
   { label: 'About', href: '/about/' },
 ];
 
-export const INTEGRATIONS = [
-  { name: 'QuickBooks', note: 'Invoices, payments and credit memos sync over' },
-  { name: 'Gmail', note: 'Order PDFs, reminders and supplier email from your own address' },
-  { name: 'Whatnot', note: 'Ledger, packing slips and listings', beta: true },
-  { name: 'eBay', note: 'Order and listing files, sold prices for pricing' },
+export const INTEGRATIONS: { name: string; slug?: string; note: string; beta?: boolean }[] = [
+  { name: 'QuickBooks', slug: 'quickbooks', note: 'Invoices, payments and credit memos sync to your books' },
+  { name: 'Gmail', slug: 'gmail', note: 'Order PDFs, invoices and reminders sent from your own address' },
+  { name: 'Whatnot', note: 'Ledger, packing-slip and listing files', beta: true },
+  { name: 'eBay', slug: 'ebay', note: 'Order and listing files; sold prices for the Pricing add-on' },
+  { name: 'Google Drive', slug: 'googledrive', note: 'Order PDFs and exports saved to your Drive' },
+  { name: 'Easyship', note: 'Shipping rates and labels' },
+  { name: 'Stripe', slug: 'stripe', note: 'Checkout into sales orders with the Website add-on' },
+  { name: 'Gusto', slug: 'gusto', note: 'Payroll export from the time clock' },
 ];
 
 export type Plan = {

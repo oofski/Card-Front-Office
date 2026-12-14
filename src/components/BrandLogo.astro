@@ -1,0 +1,14 @@
+---
+// One integration logo. Uses the brand mark in its brand colour when we have
+// one (src/config/brands.ts); otherwise a plain neutral initial, so no logo is
+// ever approximated. Add official artwork for those brands when available.
+import { BRANDS } from '../config/brands';
+interface Props { slug?: string; name: string; size?: number }
+const { slug, name, size = 26 } = Astro.props;
+const b = slug ? BRANDS[slug] : undefined;
+---
+{b ? (
+  <svg class="brand-logo" width={size} height={size} viewBox="0 0 24 24" role="img" aria-label={`${b.title} logo`}><path fill={b.hex} d={b.path} /></svg>
+) : (
+  <span class="brand-mono" aria-hidden="true">{name[0]}</span>
+)}
